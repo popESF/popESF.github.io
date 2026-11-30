@@ -1,362 +1,400 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The York Declaration: An Ethical Approach for LLM Deployment</title>
-  <style>
-      body {
-        margin: 0;
-        min-height: 100vh;
-        overflow-x: hidden;
-        background: #090909;
-        color: #f3f3f3;
-        font-family: 'Courier New', Courier, monospace;
-        letter-spacing: 0.02em;
-        position: relative;
-      }
-
-      body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        background-image: radial-gradient(circle at top left, rgba(255,255,255,0.08), transparent 16%),
-          radial-gradient(circle at bottom right, rgba(255,255,255,0.05), transparent 14%),
-          linear-gradient(180deg, rgba(255,255,255,0.02), transparent 40%, rgba(255,255,255,0.02));
-        opacity: 0.35;
-        pointer-events: none;
-        mix-blend-mode: screen;
-        z-index: -1;
-      }
-
-      body::after {
-        content: '';
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        background-image:
-          radial-gradient(circle at 8% 12%, rgba(255, 255, 255, 0.95), transparent 1px),
-          radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.85), transparent 1px),
-          radial-gradient(circle at 30% 68%, rgba(255, 255, 255, 0.9), transparent 1px),
-          radial-gradient(circle at 42% 40%, rgba(255, 255, 255, 0.7), transparent 1px),
-          radial-gradient(circle at 58% 18%, rgba(255, 255, 255, 0.8), transparent 1px),
-          radial-gradient(circle at 72% 62%, rgba(255, 255, 255, 0.9), transparent 1px),
-          radial-gradient(circle at 86% 32%, rgba(255, 255, 255, 0.75), transparent 1px),
-          radial-gradient(circle at 90% 82%, rgba(255, 255, 255, 0.85), transparent 1px);
-        opacity: 0.35;
-        z-index: -1;
-      }
-
-      .starfield {
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 0;
-        font-size: 0;
-      }
-
-      .starfield .star {
-        position: absolute;
-        color: rgba(255, 255, 255, 0.95);
-        font-size: 20px;
-        line-height: 1;
-        text-shadow: 0 0 8px rgba(255, 255, 255, 0.18);
-        animation: starFlicker 3.5s infinite ease-in-out;
-        opacity: 0.85;
-      }
-
-      .starfield .star--small {
-        font-size: 12px;
-        opacity: 0.65;
-      }
-
-      .starfield .star--faint {
-        opacity: 0.5;
-        text-shadow: 0 0 4px rgba(255, 255, 255, 0.12);
-      }
-
-      .starfield .star:nth-child(1) { top: 4%; left: 7%; animation-duration: 2.7s; }
-      .starfield .star:nth-child(2) { top: 14%; left: 22%; animation-duration: 3.1s; }
-      .starfield .star:nth-child(3) { top: 10%; left: 61%; animation-duration: 3.8s; }
-      .starfield .star:nth-child(4) { top: 24%; left: 46%; animation-duration: 2.9s; }
-      .starfield .star:nth-child(5) { top: 40%; left: 11%; animation-duration: 3.4s; }
-      .starfield .star:nth-child(6) { top: 54%; left: 78%; animation-duration: 3.2s; }
-      .starfield .star:nth-child(7) { top: 62%; left: 29%; animation-duration: 2.6s; }
-      .starfield .star:nth-child(8) { top: 72%; left: 51%; animation-duration: 3.7s; }
-      .starfield .star:nth-child(9) { top: 79%; left: 14%; animation-duration: 2.4s; }
-      .starfield .star:nth-child(10){ top: 86%; left: 70%; animation-duration: 3.0s; }
-      .starfield .star:nth-child(11){ top: 18%; left: 75%; animation-duration: 2.8s; }
-      .starfield .star:nth-child(12){ top: 30%; left: 17%; animation-duration: 3.3s; }
-      .starfield .star:nth-child(13){ top: 34%; left: 88%; animation-duration: 2.5s; }
-      .starfield .star:nth-child(14){ top: 48%; left: 40%; animation-duration: 3.6s; }
-      .starfield .star:nth-child(15){ top: 52%; left: 57%; animation-duration: 2.9s; }
-      .starfield .star:nth-child(16){ top: 66%; left: 14%; animation-duration: 3.5s; }
-      .starfield .star:nth-child(17){ top: 70%; left: 81%; animation-duration: 2.7s; }
-      .starfield .star:nth-child(18){ top: 82%; left: 38%; animation-duration: 3.2s; }
-      .starfield .star:nth-child(19){ top: 88%; left: 23%; animation-duration: 2.6s; }
-      .starfield .star:nth-child(20){ top: 92%; left: 58%; animation-duration: 3.4s; }
-
-      @keyframes starFlicker {
-        0%, 100% { opacity: 0.65; transform: scale(1); }
-        50% { opacity: 1; transform: scale(1.08); }
-      }
-
-      .navbar {
-        width: 100%;
-        padding: 30px 50px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 10;
-        background: rgba(0, 0, 0, 0.7);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        backdrop-filter: blur(10px);
-      }
-
-      .nav-title-link {
-        color: #f5f5f5;
-        text-decoration: none;
-        text-transform: uppercase;
-        font-size: 1.8rem;
-        font-weight: 700;
-        letter-spacing: 0.25em;
-        border-bottom: 2px dashed rgba(255, 255, 255, 0.35);
-        padding-bottom: 8px;
-      }
-
-      .button {
-        padding: 10px 22px;
-        border: 2px solid #f3f3f3;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.05);
-        color: #f3f3f3;
-        text-decoration: none;
-        transition: transform 0.2s ease, background-color 0.2s ease;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .button:hover {
-        transform: translateY(-1px);
-        background: rgba(255, 255, 255, 0.12);
-      }
-
-      header {
-        text-align: center;
-        padding: 40px 20px 0;
-      }
-
-      header h1 {
-        margin: 0;
-        color: #ffffff;
-        font-size: 2.6rem;
-        letter-spacing: 0.16em;
-      }
-
-      .container {
-        max-width: 980px;
-        margin: 0 auto;
-        padding: 20px 22px 60px;
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-      }
-
-      .container p,
-      .container li,
-      .container h2,
-      .container h3,
-      .container .recommendations {
-        color: #e4e4e4;
-      }
-
-      .container h2,
-      .container h3 {
-        color: #f3f3f3;
-      }
-
-      .recommendations {
-        background: rgba(255, 255, 255, 0.04);
-        border-left: 4px solid rgba(255, 255, 255, 0.25);
-        padding: 18px;
-      }
-
-      footer {
-        color: #c7c7c7;
-        text-align: center;
-        padding: 32px 20px;
-      }
-
-      @media only screen and (max-width: 1000px) {
-        .container {
-          padding: 20px 18px 40px;
-        }
-      }
-
-      @media only screen and (max-width: 600px) {
-        .navbar {
-          padding: 20px;
-        }
-
-        header h1 {
-          font-size: 2rem;
-        }
-
-        .container {
-          padding: 18px;
-        }
-      }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sound Studio – paint with sound, texture and touch</title>
+<style>
+:root{--bg:#e7edf4;--ink:#172638;--panel:#ffffff;--accent:#315b82;--focus:#005fcc;--muted:#34485c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-contrast="high"]{--bg:#000;--ink:#fff;--panel:#000;--accent:#ffff00;--focus:#00ffff;--muted:#fff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.125rem/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.skip{position:absolute;left:.5rem;top:-4rem;background:var(--ink);color:var(--bg);padding:.75rem 1rem;z-index:5}
+.skip:focus{top:.5rem}
+header,main,footer{max-width:60rem;margin:0 auto;padding:1rem}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.15;margin:.2em 0}
+h2{font-size:1.3rem;margin:0 0 .5rem}
+a{color:var(--accent)}
+button,select,input{font:inherit;color:inherit}
+.btn{min-height:48px;padding:.5rem 1.1rem;border:3px solid var(--ink);border-radius:.75rem;background:#fff;color:var(--ink);cursor:pointer;font-weight:700}
+.btn.primary{background:#f4f9ff;color:#172638;border-color:#234766}
+:root[data-contrast="high"] .btn{background:#fff;color:#000;border-color:#fff}
+:root[data-contrast="high"] .btn.primary{background:#ffff00;color:#000;border-color:#ffff00}
+.btn:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+:is(.btn,canvas,input,summary):focus-visible,.opt:has(input:focus-visible){outline:4px solid var(--focus);outline-offset:3px}
+fieldset{border:3px solid var(--ink);border-radius:1rem;background:var(--panel);margin:0 0 1rem;padding:.75rem 1rem 1rem}
+legend{font-weight:800;padding:0 .4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(7rem,1fr));gap:.6rem}
+.opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:.25rem;min-height:48px;padding:.5rem;border:3px solid var(--ink);border-radius:.75rem;background:var(--bg);text-align:center;cursor:pointer}
+.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt:has(input:checked){border-width:6px;padding:.3rem}
+.opt:has(input:checked) .nm::before{content:"✓ "}
+.sw{width:2.6rem;height:2.6rem;border:3px solid var(--ink);border-radius:50%}
+.texture-preview{display:block;width:4.2rem;height:2.7rem;border:2px solid var(--ink);border-radius:.35rem;background-color:#fff;flex:none}
+.texture-preview.smooth{background-image:linear-gradient(90deg,#fff 0%,#fff 100%)}
+.texture-preview.dots{background-image:radial-gradient(#172638 2px,transparent 2.5px);background-size:10px 10px}
+.texture-preview.stripes{background-image:repeating-linear-gradient(135deg,#172638 0 3px,#fff 3px 9px)}
+.texture-preview.sparkle{background-image:radial-gradient(circle at 20% 30%,#172638 0 2px,transparent 2.5px),radial-gradient(circle at 70% 65%,#172638 0 2px,transparent 2.5px),linear-gradient(45deg,transparent 46%,#315b82 47% 53%,transparent 54%);background-size:22px 22px,25px 25px,18px 18px}
+.texture-preview.spray{background-image:radial-gradient(#172638 1px,transparent 1.5px),radial-gradient(#315b82 1px,transparent 1.5px);background-size:7px 8px,11px 10px;background-position:0 0,4px 3px}
+.texture-preview.zigzag{background-image:linear-gradient(135deg,transparent 40%,#172638 41% 49%,transparent 50%),linear-gradient(45deg,transparent 40%,#172638 41% 49%,transparent 50%);background-size:16px 16px}
+.nm{font-weight:700}.sub{font-size:.9rem;color:var(--muted)}
+#wrap{position:relative;border:5px solid var(--ink);border-radius:.5rem;background:#fff;line-height:0}
+canvas{width:100%;height:auto;touch-action:none;cursor:crosshair;display:block}
+#kc{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:4px solid #000;box-shadow:0 0 0 3px #fff;border-radius:50%;pointer-events:none;display:none}
+#kc.down{background:currentColor}
+#caption{margin:.75rem 0;padding:.75rem 1rem;border:3px solid var(--ink);border-radius:.75rem;background:var(--panel);min-height:3.4rem;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.75rem 0}
+.set label{display:flex;gap:.6rem;align-items:center;min-height:44px}
+.set input[type=checkbox]{width:1.5rem;height:1.5rem}
+.set input[type=range]{width:min(20rem,100%);min-height:44px}
+details{background:var(--panel);border:3px solid var(--ink);border-radius:1rem;padding:.75rem 1rem;margin:1rem 0}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+kbd{border:2px solid var(--ink);border-radius:.4rem;padding:0 .35rem;font-family:inherit;font-weight:700}
+h3{font-size:1.15rem;margin:1.1rem 0 .4rem}
+[hidden]{display:none!important}
+.page-nav{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.page-nav .btn{flex:1 1 12rem}
+#page-tutorial,#page-studio{padding-top:.25rem}
+#page-studio>p{max-width:48rem}
+button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible{outline:4px solid var(--focus);outline-offset:4px}
+@media (max-width:35rem){body{font-size:1rem}header,main,footer{padding:.75rem}.page-nav{display:grid;grid-template-columns:1fr}}
+@media (hover:none){.btn:hover{transform:none}}
+.big{display:flex;align-items:center;justify-content:center;gap:.9rem;width:100%;min-height:88px;font-size:1.6rem;margin:.5rem 0 1rem}
+.tut{background:var(--panel);border:3px solid var(--ink);border-radius:1rem;padding:.75rem 1rem 1rem;margin:0 0 1rem}
+.tl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.4rem}
+.tl.one{grid-template-columns:1fr}
+.tut li{display:flex;gap:.6rem;align-items:center;padding:.35rem .5rem;border-left:8px solid transparent}
+#how{padding-left:1.5rem}#how li{display:list-item}
+.tut li.now{border-left-color:var(--accent);font-weight:800;background:var(--bg)}
+.sw.sm{width:1.6rem;height:1.6rem;flex:none}
+</style>
 </head>
 <body>
-  <div class="starfield">
-    <div class="star">✦</div>
-    <div class="star star--small">✦</div>
-    <div class="star star--faint">✦</div>
-    <div class="star">✦</div>
-    <div class="star star--small">✦</div>
-    <div class="star star--faint">✦</div>
-    <div class="star">✦</div>
-    <div class="star star--small">✦</div>
-    <div class="star star--faint">✦</div>
-    <div class="star">✦</div>
-    <div class="star star--small">✦</div>
-    <div class="star star--faint">✦</div>
-    <div class="star">✦</div>
-    <div class="star star--small">✦</div>
-    <div class="star star--faint">✦</div>
-    <div class="star">✦</div>
-    <div class="star star--small">✦</div>
-    <div class="star star--faint">✦</div>
-    <div class="star">✦</div>
-    <div class="star star--small">✦</div>
-  </div>
-  <header>
-    <h1>The York Declaration: An Ethical Approach for LLM Deployment</h1>
-  </header>
-  <div class="container">
-    <p><strong>UKRI AI Centre for Doctoral Training in Safe Artificial Intelligence Systems (SAINTS)</strong> in York, UK has aimed to bridge the gap between disciplines by combining a range of doctoral scholars from different disciplines into one programme. During the course of SAINTS, a portion of these doctoral scholars came together and considered the many ethical issues arising from AI. They focused on large language models (LLMs) in particular, because of the distinct capabilities LLMs can exhibit. Their focus on deployment stems from an interest in the protection of potential end users of LLMs. By addressing the systemic issues within the initial deployment, a future for such AI systems that act ethically can be ensured. The group came up with declarations that could be followed to assure this future which are portrayed in the next section.</p>
+<a class="skip" id="skip" href="#page-tutorial">Skip to page content</a>
+<header>
+<h1>Sound Studio</h1>
+<p>A paint playground you can hear and feel. Explore colour, texture and sound at your own pace.</p>
+<nav class="page-nav" aria-label="Main navigation">
+  <button class="btn primary" id="show-tutorial" type="button" aria-current="page">1. Tutorial</button>
+  <button class="btn" id="show-studio" type="button">2. Painting canvas</button>
+</nav>
+</header>
+<main id="main">
+<p id="caption" role="status" aria-live="polite" aria-atomic="true">Choose a page to get started.</p>
 
-    <h2>Preamble</h2>
-    <p>For with radical transformations come necessarily radical challenges, that we believe have to be addressed and anticipated beforehand. We believe so, because it is our responsibility as a society, as citizens, and as future scientists.</p>
-    <p>What do we believe AI should not do? What rules should we prescribe to the deployment of this technology? This ought to be a democratically debated issue, but some common sense morality norms came to mind: should a technology lie? Deprive? Alienate? Influence? Enslave? Impoverish? Dominate? Discriminate? Destroy? Kill? and so on. We had to sound our values, and see which of those align with the society we wish for, one that encourages human autonomy and flourishing, in harmony with our environment. As a result, we drew on conclusions from various sources, including the Alan Turing Institute, or UNESCO Recommendations, to establish the following 7 York maxims.</p>
+<section id="page-tutorial" aria-labelledby="th"> 
+<div class="tut" id="tutorial">
+<h2 id="th" tabindex="-1">Tutorial</h2>
+<button class="btn primary big" id="tutor" type="button"><span aria-hidden="true">🔊</span><span id="tutor-t">Listen to the tutorial</span></button>
+<p>Listen to a guided introduction with demonstrations of every colour and texture. Everything spoken is also written here. Press Escape or the button again to stop.</p>
+<h3>Colours and their notes</h3>
+<p>There are eight colours and an eraser. Each colour is a musical note. The notes rise in pitch from pink to purple. Black is a deep low note.</p>
+<ul id="tc" class="tl"></ul>
+<h3>Textures, shapes and their sounds</h3>
+<p>There are six textures. These are the brush shapes. Each one looks, sounds and vibrates differently.</p>
+<ul id="tt" class="tl one"></ul>
+<h3>How to use it</h3>
+<ol id="how">
+<li>Press Tab to reach the canvas, or move your mouse over it. Moving over the canvas plays a sound for what is under the pointer. Blank paper makes a soft tick that is higher near the top. The sound moves to your left or right ear as you move.</li>
+<li>To paint with a mouse or a finger, press and drag. Each stroke plays its colour note in the voice of the current texture.</li>
+<li>To paint with the keyboard, use the arrow keys to move the cursor. Press Space to put the pen down, then the arrow keys paint. Press Space again to lift the pen. Press Enter to stamp one mark. Hold Shift with an arrow key for big steps.</li>
+<li>Press C to change colour and T to change texture. The number keys one to nine pick a colour directly. The plus and minus keys change the brush size.</li>
+<li>Press U to undo. Clear canvas can also be undone.</li>
+<li>If your device can vibrate, each texture has its own vibration rhythm. Most computers cannot vibrate.</li>
+<li>Move over or focus any colour or texture button to hear a sample before you choose it. Use the settings at the bottom to change volume, size, vibration and contrast.</li>
+</ol>
+</div>
+<div class="row">
+  <button class="btn primary" id="go-paint" type="button">Go to the painting canvas</button>
+</div>
+</section>
 
-    <h2>The 7 York Maxims</h2>
-    <ul class="maxims-list">
-      <li><strong>“Do no harm”: Safe Systems</strong><br>
-      In this document, we define safety as the absence of unintentional harms, and security as the absence of intentional harms. Attempting to define harm in this context is uniquely challenging, since there are so many possible ways in which LLMs could take objectionable actions. This is due to the general capabilities exhibited by LLMs, and the uncertainty regarding their use and development. For example, LLMs could cause physical harm if they are used during the development and deployment of physical robotics, they could also cause psychological harm if a bad actor were to deploy an LLM for the purpose of misinformation, and they could cause sociotechnical harms if LLMs are used inappropriately by our institutions.</li>
+<section id="page-studio" aria-labelledby="studio-heading" hidden>
+<h2 id="studio-heading" tabindex="-1">Painting canvas</h2>
+<p>Choose a colour and brush texture, then explore the canvas with touch, mouse or keyboard.</p>
+<button class="btn primary" id="start" type="button">Turn on sound and start</button>
+<fieldset><legend>Colour</legend><div class="grid" id="cols"></div></fieldset>
+<fieldset><legend>Brush texture</legend><div class="grid" id="brs"></div></fieldset>
 
-      <p>It is essential that we develop a strategy for addressing safety and security risks induced by LLMs. We must resolve uncertainty regarding the trajectory of the technology so that we can better understand the risk landscape and allocate our resources appropriately. Furthermore, we must understand how to address pertinent risks once they are identified. Does the nature of this technology fundamentally change the way in which we approach risk, or will traditional assurance approaches suffice? Experts across multiple disciplines such as safety engineering, machine learning, sociology and philosophy must iterate on frameworks that guide the development, deployment, and use of safe and secure language models.</p>
+<div id="wrap">
+<canvas id="cv" width="800" height="500" tabindex="0" role="application" aria-label="Interactive painting canvas" aria-describedby="help">Your browser does not support the painting canvas. You can still use the colour and texture controls, but drawing requires canvas support.</canvas>
+<div id="kc" aria-hidden="true"></div>
+</div>
+<p id="help" class="sub">Mouse or touch: drag to paint; move over existing marks to hear them. Keyboard: focus the canvas, then use the arrow keys to move. Press <kbd>Space</kbd> to put the pen down or lift it, and <kbd>Enter</kbd> to stamp. Press <kbd>C</kbd> for the next colour, <kbd>T</kbd> for the next texture, <kbd>U</kbd> to undo, <kbd>+</kbd> or <kbd>-</kbd> to change brush size, and <kbd>Shift</kbd> plus an arrow key for larger steps.</p>
 
-      <li><strong>Aim for neutrality, when not justice</strong><br>
-      The deployment of LLMs should aim for neutrality, when not justice, in order to enable fairness, equity, and to prevent possible discrimination.</li>
+<div class="row">
+<button class="btn" id="undo" type="button">Undo</button>
+<button class="btn" id="clear" type="button">Clear canvas (can be undone)</button>
+</div>
 
-      <p>The deployment of LLMs must prioritise equitable outcomes for both agentic, which can perform tasks automatically to achieve specific objectives, and non-agentic. This means actively reducing biases within datasets and implementing bias-monitoring processes to treat all individuals and groups fairly, avoiding discrimination based on race, gender, or other protected characteristics. Equitable access and fair treatment are essential not just for current uses but also for shaping a future of fair, inclusive LLM-based systems. Therefore, developers should focus on enabling equity and fairness within their technology which in turn will avoid creating new disparities.</p>
+<fieldset class="set"><legend>Settings</legend>
+<label><input type="checkbox" id="sound" checked> Sound on</label>
+<label><span>Volume</span><input type="range" id="vol" min="0" max="1" step="0.05" value="0.6"></label>
+<label><span>Brush size</span><input type="range" id="size" min="6" max="70" step="2" value="28"></label>
+<label><input type="checkbox" id="hap" checked> Vibration (phones, tablets and game controllers that support it)</label>
+<label><input type="checkbox" id="voice"> Speak captions with the browser voice (leave off if you use a screen reader)</label>
+<label><input type="checkbox" id="hc"> High contrast</label>
+</fieldset>
 
-      <div class="recommendations">
-        <strong>Recommendations:</strong><br>
-        <ul>
-          <li>For these systems to act responsibly, developers need to ensure data integrity from the outset and throughout the LLM’s life cycle.</li>
-          <li>We must ensure that we do not replicate or intensify societal biases.</li>
-          <li>Access should be given for use in ways that do not alienate certain groups of people or demographics.</li>
-        </ul>
-      </div>
+<details><summary>How sound, touch and access work here</summary>
+<ul>
+<li>Each of the 8 colours is a musical note. Moving over paint plays that note in the voice of the texture used there. Blank paper gives a soft tick that is higher near the top. Left and right are heard in the left and right ears.</li>
+<li>Textures: Smooth (soft hum), Dots (plucks), Stripes (buzzing pulse), Sparkle (chimes), Spray (fizz), Zigzag (wobbly saw). Each has a distinct vibration rhythm where hardware allows.</li>
+<li>Browsers cannot vibrate a desktop mouse, so on a computer the sound and spoken captions carry the information. Vibration works on most Android phones and on some controllers.</li>
+<li>Built to target WCAG 2.2 level AA: full keyboard use, visible focus, status messages, colour never the only cue, large targets, no time limits, no flashing, light, dark and high-contrast themes. It has not had a formal audit, so please test it with your own users.</li>
+</ul></details>
+</section>
+</main>
+<footer><p class="sub">Sound Studio is a prototype for accessibility research.</p></footer>
 
-      <li><strong>Tackling transparency</strong><br>
-      Transparency is the availability of information pertaining to: an LLM itself, and actors responsible for its instantiation. Transparency is valuable insofar as it informs the interactions between these entities and third parties. It would be problematic to publicly disclose information sufficient to reproduce a frontier model, models which are at the forefront of current language model capabilities. This is because frontier models could facilitate harmful acts.</li>
+<script>
+const $=id=>document.getElementById(id);
+const COLORS=[["Pink","#ff2d95",261.63],["Orange","#ff7a00",293.66],["Yellow","#ffd400",329.63],["Green","#5bd600",392],["Aqua","#00c9c0",440],["Blue","#1e90ff",523.25],["Purple","#8a2be2",587.33],["Black","#1a1033",196],["Eraser","#ffffff",130.8]];
+const BR=[["Smooth","","soft hum",[12]],["Dots","","plucks",[8,45,8]],["Stripes","","buzzing pulse",[30,30,30]],["Sparkle","","chimes",[5,25,5,25,18]],["Spray","","fizz",[3,12,3,12,3]],["Zigzag","","wobbly saw",[16,10,34,10]]];
+const S={col:0,br:0,size:28,sound:true,hap:true,voice:false,vol:.6};
+const W=800,H=500,CELL=10,GW=80,GH=50;
+const cv=$("cv"),cx=cv.getContext("2d");
+cx.fillStyle="#fff";cx.fillRect(0,0,W,H);
+let colMap=new Uint8Array(GW*GH),texMap=new Uint8Array(GW*GH),hist=[];
+let ac,master,noiseBuf,drawing=false,last=null,acc=0,zz=0,lastFx=0,lastIdx=-1;
+let kx=W/2,ky=H/2,pen=false;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-      <p>Examples might include:</p>
-      <ul>
-        <li>Offensive cybersecurity capabilities may facilitate bad actors in novel cyberattacks.</li>
-        <li>Authoritarian governments may repurpose frontier models for population control.</li>
-      </ul>
+/* ---------- build option lists ---------- */
+function build(el,name,items,render,onpick){
+  items.forEach((it,i)=>{
+    const l=document.createElement("label");l.className="opt";
+    l.innerHTML='<input type="radio" name="'+name+'" value="'+i+'">'+render(it);
+    const inp=l.firstChild;
+    inp.setAttribute("aria-label",name==="br"?it[0]+" brush texture. Sound: "+it[2]:it[0]+" colour");
+    inp.addEventListener("change",()=>onpick(i));
+    ["pointerenter","focus"].forEach(ev=>inp.addEventListener(ev,()=>{if(ac)sample(name==="col"?S.br:i,name==="col"?i:S.col)}));
+    el.appendChild(l);
+  });
+}
+build($("cols"),"col",COLORS,c=>'<span class="sw" style="background:'+c[1]+'"></span><span class="nm">'+c[0]+'</span>',i=>setCol(i));
+build($("brs"),"br",BR,b=>'<span class="texture-preview '+b[0].toLowerCase()+'" aria-hidden="true"></span><span class="nm">'+b[0]+'</span><span class="sub">'+b[2]+'</span>',i=>setBr(i));
+const radios=n=>document.getElementsByName(n);
+radios("col")[0].checked=true;radios("br")[0].checked=true;
 
-      <p>While counter-arguments, which advocate for open source frontier models, include increased human agency and societal robustness, we believe that the aforementioned concerns outweigh these values. Nonetheless, frontier model developers should still be encouraged to make information about their models available to the extent that it could aid transparency and therefore accountability for their product.</p>
+/* ---------- announcements ---------- */
+function say(msg){
+  $("caption").textContent=msg;
+  if(S.voice&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(msg);u.lang="en-GB";speechSynthesis.speak(u)}
+}
+function setCol(i){S.col=i;radios("col")[i].checked=true;$("kc").style.color=COLORS[i][1];if(ac)sample(S.br,i);say("Colour: "+COLORS[i][0])}
+function setBr(i){S.br=i;radios("br")[i].checked=true;if(ac)sample(i,S.col);say("Texture: "+BR[i][0]+", "+BR[i][2])}
+function setSize(v){S.size=clamp(v,6,70);$("size").value=S.size;say("Brush size "+S.size)}
 
-      <p>Therefore, we suggest that the model should be reproduced by third parties for the purpose of i) auditing and ii) adversarial testing. We also note some concerns:</p>
-      <ul>
-        <li>Datasets in their entirety ought not to be disclosed, in order to protect any private information within the corpus.</li>
-        <li>Datasets may be a trade secret, so sharing them would reduce the financial incentive to develop potentially beneficial systems.</li>
-      </ul>
+/* ---------- audio ---------- */
+function initAudio(){
+  if(!ac){
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    ac=new AC();master=ac.createGain();master.gain.value=S.vol;master.connect(ac.destination);
+    noiseBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);
+    const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  }
+  if(ac.state==="suspended")ac.resume();
+}
+function out(node,pan){
+  if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;node.connect(p);p.connect(master)}else node.connect(master);
+}
+function tone(f,type,dur,pan,vol,o){
+  if(!S.sound||!ac)return;o=o||{};const t=ac.currentTime;
+  const osc=ac.createOscillator(),g=ac.createGain();osc.type=type;osc.frequency.setValueAtTime(f,t);
+  if(o.slide)osc.frequency.exponentialRampToValueAtTime(f*o.slide,t+dur);
+  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  if(o.lfo){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=o.lfo;lg.gain.value=o.depth;l.connect(lg);lg.connect(o.target==="f"?osc.frequency:g.gain);l.start(t);l.stop(t+dur+.05)}
+  osc.connect(g);out(g,pan);osc.start(t);osc.stop(t+dur+.05);
+}
+function noise(f,dur,pan,vol){
+  if(!S.sound||!ac)return;const t=ac.currentTime;
+  const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=noiseBuf;b.type="bandpass";b.frequency.value=f;b.Q.value=2;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  s.connect(b);b.connect(g);out(g,pan);s.start(t);s.stop(t+dur+.05);
+}
+function play(br,col,x,y){
+  const f=COLORS[col][2],pan=clamp(x*2-1,-1,1);
+  if(col===8){noise(300,.12,pan,.3);return}
+  switch(br){
+    case 0:tone(f,"sine",.2,pan,.3);break;
+    case 1:tone(f,"triangle",.1,pan,.4,{slide:.7});break;
+    case 2:tone(f,"square",.22,pan,.12,{lfo:14,depth:.1,target:"g"});break;
+    case 3:{const m=[2,3,4][Math.floor(Math.random()*3)];tone(f*m/1,"sine",.3,pan,.18);tone(f*m*1.5,"sine",.2,pan,.1);break}
+    case 4:noise(f*3,.12,pan,.35);break;
+    case 5:tone(f,"sawtooth",.22,pan,.1,{lfo:9,depth:f*.03,target:"f"});break;
+  }
+}
+function sample(br,col){play(br,col,.5,.5);buzz(col===8?[20]:BR[br][3])}
+function buzz(p){
+  if(!S.hap)return;
+  try{if(navigator.vibrate)navigator.vibrate(p);
+    const gp=(navigator.getGamepads?navigator.getGamepads():[]);
+    for(const g of gp){if(g&&g.vibrationActuator){g.vibrationActuator.playEffect("dual-rumble",{duration:p.reduce((a,b)=>a+b,0),strongMagnitude:.4,weakMagnitude:.7});break}}
+  }catch(e){}
+}
 
-      <p>Nonetheless, datasets ought to be exposed in some manner, in order to ensure that LLM developers have acquired data legally and socially permissibly. Furthermore, policy principles, hiring practices, training techniques and staff training could also be disclosed.</p>
+/* ---------- drawing ---------- */
+const pats={};
+function pat(c){
+  if(!pats[c]){const p=document.createElement("canvas");p.width=p.height=14;const q=p.getContext("2d");
+    q.fillStyle=c;q.fillRect(0,0,14,14);q.strokeStyle="#fff";q.lineWidth=4;q.beginPath();q.moveTo(-2,16);q.lineTo(16,-2);q.stroke();
+    pats[c]=cx.createPattern(p,"repeat")}
+  return pats[c];
+}
+function mark(x,y,r,v,t){
+  const x0=Math.max(0,Math.floor((x-r)/CELL)),x1=Math.min(GW-1,Math.floor((x+r)/CELL)),y0=Math.max(0,Math.floor((y-r)/CELL)),y1=Math.min(GH-1,Math.floor((y+r)/CELL));
+  for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){const dx=i*CELL+5-x,dy=j*CELL+5-y;if(dx*dx+dy*dy<=r*r){colMap[j*GW+i]=v;texMap[j*GW+i]=t}}
+}
+function stamp(x,y){
+  const c=COLORS[S.col][1],r=S.size/2,er=S.col===8,b=er?0:S.br;
+  cx.fillStyle=c;cx.strokeStyle=c;cx.lineCap="round";
+  if(b===0||b===1||er){cx.beginPath();cx.arc(x,y,b===1?r*.8:r,0,7);cx.fill()}
+  else if(b===2){cx.fillStyle=pat(c);cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
+  else if(b===3){
+    const a=Math.random()*3,R=r*1.1;cx.beginPath();
+    for(let k=0;k<8;k++){const rr=k%2?R*.3:R,an=a+k*Math.PI/4;cx[k?"lineTo":"moveTo"](x+Math.cos(an)*rr,y+Math.sin(an)*rr)}
+    cx.closePath();cx.fill();
+    for(let k=0;k<3;k++){cx.beginPath();cx.arc(x+(Math.random()-.5)*r*3,y+(Math.random()-.5)*r*3,2.5,0,7);cx.fill()}
+  }else if(b===4){
+    for(let k=0;k<16;k++){const a=Math.random()*6.3,d=Math.sqrt(Math.random())*r*1.4;cx.beginPath();cx.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,1.8,0,7);cx.fill()}
+  }else{
+    zz++;const s=zz%2?1:-1;cx.lineWidth=Math.max(3,S.size/4);cx.beginPath();cx.moveTo(x-r,y-r*s);cx.lineTo(x+r,y+r*s);cx.stroke();
+  }
+  mark(x,y,r*(b===4?1.4:1),er?0:S.col+1,S.br);
+}
+function seg(x0,y0,x1,y1){
+  const d=Math.hypot(x1-x0,y1-y0),z=S.size,sp=[Math.max(2,z*.25),z*1.3,Math.max(2,z*.25),z*1.2,z*.5,z*.6][S.col===8?0:S.br];
+  let t=acc;while(t<=d){const k=d?t/d:0;stamp(x0+(x1-x0)*k,y0+(y1-y0)*k);t+=sp}acc=t-d;
+}
+function push(){hist.push({i:cx.getImageData(0,0,W,H),c:colMap.slice(),t:texMap.slice()});if(hist.length>25)hist.shift()}
+function undo(){
+  const h=hist.pop();if(!h){say("Nothing to undo.");return}
+  cx.putImageData(h.i,0,0);colMap=h.c;texMap=h.t;say("Undone.");if(ac)tone(220,"sine",.25,0,.25,{slide:.6});
+}
+function hoverAt(x,y,force){
+  const gx=clamp(Math.floor(x/CELL),0,GW-1),gy=clamp(Math.floor(y/CELL),0,GH-1),i=gy*GW+gx,now=performance.now();
+  if(i===lastIdx&&!force)return;if(now-lastFx<45&&!force)return;
+  lastIdx=i;lastFx=now;const v=colMap[i],px=x/W,py=y/H;
+  if(v){play(texMap[i],v-1,px,py);buzz(BR[texMap[i]][3])}
+  else{tone(160+(1-py)*320,"sine",.06,clamp(px*2-1,-1,1),.07);}
+}
+function fx(x,y){
+  const now=performance.now();if(now-lastFx<70)return;lastFx=now;
+  play(S.br,S.col,x/W,y/H);buzz(S.col===8?[20]:BR[S.br][3]);
+}
+function pt(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
 
-      <p>Therefore, we advocate for a voluntary disclosure obligation.</p>
+cv.addEventListener("pointerdown",e=>{
+  initAudio();cv.setPointerCapture(e.pointerId);$("kc").style.display="none";
+  push();drawing=true;acc=0;last=pt(e);stamp(last[0],last[1]);fx(last[0],last[1]);
+  say("Painting "+COLORS[S.col][0]+", "+BR[S.br][0]);
+});
+cv.addEventListener("pointermove",e=>{
+  const p=pt(e);
+  if(drawing){seg(last[0],last[1],p[0],p[1]);last=p;fx(p[0],p[1])}
+  else hoverAt(p[0],p[1]);
+});
+["pointerup","pointercancel"].forEach(n=>cv.addEventListener(n,()=>{drawing=false}));
+cv.addEventListener("pointerleave",()=>{lastIdx=-1});
 
-     <!-- Moral Responsibility -->
-    <li><strong>Moral Responsibility</strong><br>
-    In our ethical framework, we recognize that LLM developers and deployers have moral obligations to consider the potential consequences of their technology. AI systems, especially those as complex and capable as LLMs, carry risks and responsibilities beyond traditional software due to their potential for wide-reaching and unpredictable impacts on society.</li>
-    
-    <p>Developers should design LLMs with careful consideration of their potential misuse, harm, and social effects. Moral responsibility implies an active effort to anticipate risks and mitigate potential harms to users and communities. It includes the obligation to prevent LLMs from generating harmful content, reinforcing harmful stereotypes, or influencing users in unintended ways.</p>
-    
-    <div class="recommendations">
-      <strong>Recommendations:</strong><br>
-      <ul>
-        <li>Implement fail-safes and guidelines to prevent harmful outputs.</li>
-        <li>Encourage a culture of responsibility and ethics among developers.</li>
-        <li>Provide ongoing oversight and accountability frameworks to monitor LLM behavior over time.</li>
-      </ul>
-    </div>
-    
-    <!-- Preserving Ecosystem -->
-    <li><strong>Preserving Ecosystem</strong><br>
-    The development and deployment of LLMs should aim to preserve the ecological and social ecosystems in which they are embedded. This principle underscores a commitment to sustainable, responsible resource use, minimizing the environmental footprint of training and deploying LLMs.</li>
-    
-    <p>Training large LLMs can have significant environmental costs, such as high energy consumption and carbon emissions. Developers should be conscious of these impacts and strive for efficiency, making choices that promote sustainability and reduce unnecessary energy usage. Furthermore, they should ensure that AI advances do not inadvertently destabilize social systems, such as by impacting labor markets negatively or concentrating power.</p>
-    
-    <div class="recommendations">
-      <strong>Recommendations:</strong><br>
-      <ul>
-        <li>Adopt energy-efficient technologies and processes in AI development.</li>
-        <li>Consider environmental costs and mitigate impacts where possible.</li>
-        <li>Monitor the broader social and economic impacts of LLM deployment on ecosystems.</li>
-      </ul>
-    </div>
-    
-    <!-- Employment Mutations -->
-    <li><strong>Employment Mutations</strong><br>
-    LLM deployment can bring changes to the labor market, as automation may replace certain types of human labor. While this can increase efficiency, it may also result in job displacement and create economic disruptions for affected workers.</li>
-    
-    <p>In response, we encourage stakeholders to plan for responsible deployment strategies that include considerations for worker displacement and opportunities for reskilling and education. Policymakers and employers should aim to foster a balanced approach that maximizes benefits while supporting workers and communities affected by job changes.</p>
-    
-    <div class="recommendations">
-      <strong>Recommendations:</strong><br>
-      <ul>
-        <li>Provide pathways for reskilling and upskilling workers impacted by automation.</li>
-        <li>Support policies that address potential job displacement and economic inequality.</li>
-        <li>Encourage collaborative efforts between industry, government, and educational institutions.</li>
-      </ul>
-    </div>
-    
-    <!-- Windows for Agency -->
-    <li><strong>Windows for Agency</strong><br>
-    As LLMs gain more capabilities, it is essential to ensure they enhance rather than undermine human agency. LLM deployment should aim to provide users with meaningful control and avoid any reduction in human autonomy.</li>
-    
-    <p>This includes enabling users to understand and control how AI systems operate, and ensuring that the AI respects user preferences and decisions. Safeguards should prevent over-reliance on AI at the expense of human judgment and individual decision-making.</p>
-    
-    <div class="recommendations">
-      <strong>Recommendations:</strong><br>
-      <ul>
-        <li>Ensure transparency in AI operations to enable informed user control.</li>
-        <li>Design systems that complement and support, rather than replace, human decision-making.</li>
-        <li>Empower users to retain final authority and independence in interactions with AI.</li>
-      </ul>
-    </div>
-    
-    <!-- Conclusion -->
-    <h2>Conclusion</h2>
-    <p>The deployment of LLMs presents unique ethical challenges, necessitating careful consideration of potential harms and a commitment to fairness, transparency, and responsibility. The Seven York Maxims offer a framework that can guide ethical practices in LLM development and deployment, fostering a future where AI aligns with societal values and promotes human flourishing.</p>
-    
-    <p>By adhering to these principles, developers, policymakers, and society as a whole can work together to ensure that LLMs contribute positively to our world, respecting the rights, autonomy, and well-being of all individuals and communities they impact.</p>
-    
-    </ul>
-  </div>
-  <footer>
-    <p>&copy; 2024 UKRI AI Centre for Doctoral Training in Safe Artificial Intelligence Systems (SAINTS), York, UK</p>
-  </footer>
+/* ---------- keyboard painting ---------- */
+function placeKC(){const k=$("kc");k.style.display="block";k.style.left=kx/W*100+"%";k.style.top=ky/H*100+"%";k.style.color=COLORS[S.col][1];k.classList.toggle("down",pen)}
+cv.addEventListener("focus",()=>{placeKC()});
+cv.addEventListener("keydown",e=>{
+  initAudio();const k=e.key,st=e.shiftKey?64:16;let dx=0,dy=0;
+  if(k==="ArrowLeft")dx=-st;else if(k==="ArrowRight")dx=st;else if(k==="ArrowUp")dy=-st;else if(k==="ArrowDown")dy=st;
+  if(dx||dy){
+    e.preventDefault();const nx=clamp(kx+dx,0,W),ny=clamp(ky+dy,0,H);
+    if(pen){seg(kx,ky,nx,ny);fx(nx,ny)}else hoverAt(nx,ny,true);
+    kx=nx;ky=ny;placeKC();return;
+  }
+  if(k===" "){e.preventDefault();pen=!pen;if(pen){push();acc=0;stamp(kx,ky);fx(kx,ky)}say(pen?"Pen down. Arrow keys paint.":"Pen up. Arrow keys move without painting.");placeKC()}
+  else if(k==="Enter"){e.preventDefault();push();acc=0;stamp(kx,ky);lastFx=0;fx(kx,ky);say("Stamped "+COLORS[S.col][0])}
+  else if(k==="c"||k==="C")setCol((S.col+1)%COLORS.length);
+  else if(k==="t"||k==="T")setBr((S.br+1)%BR.length);
+  else if(k==="u"||k==="U")undo();
+  else if(/^[1-9]$/.test(k))setCol(+k-1);
+  else if(k==="+"||k==="=")setSize(S.size+4);
+  else if(k==="-")setSize(S.size-4);
+  placeKC();
+});
+
+/* ---------- controls ---------- */
+$("start").addEventListener("click",()=>{
+  initAudio();[0,2,4].forEach((c,n)=>setTimeout(()=>tone(COLORS[c][2],"sine",.3,0,.3),n*140));
+  say("Sound is on. Move over the canvas to listen, or press Tab to reach it and use the arrow keys.");$("cv").focus();
+});
+$("undo").addEventListener("click",()=>{initAudio();undo()});
+$("clear").addEventListener("click",()=>{initAudio();push();cx.fillStyle="#fff";cx.fillRect(0,0,W,H);colMap.fill(0);texMap.fill(0);say("Canvas cleared. Undo brings it back.");if(ac)noise(800,.4,0,.3)});
+$("sound").addEventListener("change",e=>{S.sound=e.target.checked;say(S.sound?"Sound on.":"Sound off.")});
+$("vol").addEventListener("input",e=>{S.vol=+e.target.value;if(master)master.gain.value=S.vol;initAudio();tone(440,"sine",.15,0,.3)});
+$("size").addEventListener("input",e=>{S.size=+e.target.value;say("Brush size "+S.size)});
+$("hap").addEventListener("change",e=>{S.hap=e.target.checked;say(S.hap?"Vibration on.":"Vibration off.");if(S.hap)buzz([40])});
+$("voice").addEventListener("change",e=>{S.voice=e.target.checked;say(S.voice?"Spoken captions on.":"Spoken captions off.")});
+$("hc").addEventListener("change",e=>{document.documentElement.dataset.contrast=e.target.checked?"high":"";say(e.target.checked?"High contrast on.":"High contrast off.")});
+$("kc").style.color=COLORS[0][1];
+
+/* ---------- separate tutorial and painting pages ---------- */
+function showPage(which){
+  const tutorialPage=$("page-tutorial"),studioPage=$("page-studio");
+  const tutorialButton=$("show-tutorial"),studioButton=$("show-studio");
+  const isTutorial=which==="tutorial";
+  tutorialPage.hidden=!isTutorial;
+  studioPage.hidden=isTutorial;
+  tutorialButton.setAttribute("aria-current",isTutorial?"page":"false");
+  studioButton.setAttribute("aria-current",isTutorial?"false":"page");
+  $("skip").href=isTutorial?"#page-tutorial":"#cv";
+  (isTutorial?$("th"):$("studio-heading")).focus();
+  if(playing && isTutorial===false) stopTut();
+  say(isTutorial?"Tutorial page. Learn about the sounds and textures, then open the painting canvas.":"Painting canvas page. Choose your colour and texture, then start painting.");
+}
+$("show-tutorial").addEventListener("click",()=>showPage("tutorial"));
+$("show-studio").addEventListener("click",()=>showPage("studio"));
+$("go-paint").addEventListener("click",()=>showPage("studio"));
+$("skip").id="skip";
+
+/* ---------- tutorial ---------- */
+const PITCH=["middle C","D","E","G","A","high C","high D","a deep low note","a soft whoosh"];
+const SHAPES=["a smooth, solid, round line","separate round dots","a diagonal striped line","small stars and flecks, like glitter","a fine scatter of speckles, like a spray can","a bold line of zigzag strokes"];
+const mk=h=>{const e=document.createElement("li");e.innerHTML=h;return e};
+const tcL=COLORS.map((c,i)=>{const e=mk('<span class="sw sm" style="background:'+c[1]+'"></span><span><strong>'+c[0]+'</strong>: '+PITCH[i]+'</span>');$("tc").appendChild(e);return e});
+const ttL=BR.map((b,i)=>{const e=mk('<span class="texture-preview '+b[0].toLowerCase()+'" aria-hidden="true"></span><span><strong>'+b[0]+'</strong>: '+SHAPES[i]+'. Sound: '+b[2]+'.</span>');$("tt").appendChild(e);return e});
+let tut=0,playing=false;
+$("page-studio").hidden=true;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function speakP(t){return new Promise(res=>{if(!window.speechSynthesis){res();return}const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.95;let d=false,to;const f=()=>{if(!d){d=true;clearTimeout(to);res()}};to=setTimeout(f,t.length*95+3000);u.onend=f;u.onerror=f;speechSynthesis.speak(u)})}
+function hi(el){document.querySelectorAll(".tut .now").forEach(e=>e.classList.remove("now"));if(el){el.classList.add("now");el.scrollIntoView({block:"nearest"})}}
+function endTut(){playing=false;hi(null);$("tutor-t").textContent="Listen to the tutorial"}
+function stopTut(){tut++;if(window.speechSynthesis)speechSynthesis.cancel();endTut();$("caption").textContent="Tutorial stopped."}
+async function runTut(){
+  const id=++tut,ok=()=>id===tut;playing=true;initAudio();
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  if(!S.sound){S.sound=true;$("sound").checked=true}
+  $("tutor-t").textContent="Stop the tutorial";
+  $("caption").textContent=window.speechSynthesis?"Tutorial playing. Press the big button again or Escape to stop.":"This browser has no built-in voice, so you will hear the sounds only. Read the written tutorial below.";
+  const sp=async t=>{await speakP(t);return ok()};
+  if(!await sp("Welcome to Sound Studio. This is a paint page you can hear and feel. Everything I say is also written below."))return;
+  if(!await sp("There are eight colours and an eraser. Each colour is a musical note. The notes rise in pitch from pink to purple. Black is a deep low note."))return;
+  for(let i=0;i<COLORS.length;i++){hi(tcL[i]);if(!await sp(COLORS[i][0]+", "+PITCH[i]))return;play(0,i,.5,.5);await wait(800);if(!ok())return}
+  hi(null);
+  if(!await sp("Now the six textures. These are the brush shapes. Each one looks, sounds and vibrates differently. Listen to each sound move from your left ear to your right."))return;
+  for(let i=0;i<BR.length;i++){
+    hi(ttL[i]);if(!await sp(BR[i][0]+". "+SHAPES[i]+". The sound is "+BR[i][2]+"."))return;
+    for(const x of [.1,.5,.9]){play(i,4,x,.5);buzz(BR[i][3]);await wait(380)}
+    await wait(500);if(!ok())return;
+  }
+  hi(null);
+  if(!await sp("Now, how to use it."))return;
+  for(const s of document.querySelectorAll("#how li")){hi(s);if(!await sp(s.textContent))return;await wait(400);if(!ok())return}
+  if(!await sp("That is the end of the tutorial. Now have fun painting."))return;
+  endTut();$("caption").textContent="Tutorial finished.";
+}
+$("tutor").addEventListener("click",()=>playing?stopTut():runTut());
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&playing)stopTut()});
+</script>
 </body>
 </html>
