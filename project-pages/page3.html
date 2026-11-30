@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Projects | Poppy Fynes</title>
-<meta name="description" content="Research, university and employment projects by Poppy Fynes.">
+<meta name="description" content="Research, university, employment and creative technology projects by Poppy Fynes.">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="../assets/images/1311.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,30 +13,88 @@
 <link rel="stylesheet" href="../css/cyber.css">
 <script defer src="../js/cyber.js"></script>
 <style>
-  .sound-studio-link {
+  .projects-intro { max-width: 70ch; }
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 1.15rem;
+    margin-top: 1.25rem;
+  }
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    min-width: 0;
+    padding: 1.2rem;
+    border: 1px solid rgba(180, 170, 255, .65);
+    border-radius: 1rem;
+    background: rgba(17, 19, 45, .88);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.04), 0 8px 24px rgba(0,0,0,.18);
+  }
+  .project-card h3 { margin: 0; line-height: 1.3; }
+  .project-card p { margin: 0; line-height: 1.65; }
+  .project-card .chip { align-self: flex-start; }
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin-top: auto;
+    padding-top: .35rem;
+  }
+  .project-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: .65rem;
-    margin-top: 1rem;
-    padding: .85rem 1.2rem;
-    min-height: 48px;
-    border: 2px solid currentColor;
+    min-height: 46px;
+    padding: .65rem 1rem;
+    border: 2px solid #d8d4ff;
+    border-radius: .65rem;
+    background: #f2f5ff;
+    color: #17243b !important;
+    font: 800 .95rem/1.3 "Nunito", sans-serif;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .project-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 0 #8b79c8;
+  }
+  .project-button:focus-visible, .project-details summary:focus-visible {
+    outline: 4px solid #ffdf5d;
+    outline-offset: 4px;
+  }
+  .project-button.secondary {
+    background: transparent;
+    color: #fff !important;
+    border-color: #aaa2dc;
+  }
+  .project-details { margin-top: .15rem; }
+  .project-details summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .55rem .9rem;
+    border: 2px solid #d8d4ff;
     border-radius: .65rem;
     background: #f2f5ff;
     color: #17243b;
-    font: 800 1rem/1.3 "Nunito", sans-serif;
-    text-decoration: none;
-    box-shadow: 4px 4px 0 #8b79c8;
-    transition: transform .15s ease, box-shadow .15s ease;
+    font-weight: 800;
+    cursor: pointer;
+    list-style-position: inside;
   }
-  .sound-studio-link:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 #8b79c8;
+  .project-details[open] summary { margin-bottom: .7rem; }
+  .project-details .detail-copy {
+    padding: .8rem;
+    border-left: 3px solid #aaa2dc;
+    background: rgba(255,255,255,.06);
+    border-radius: 0 .5rem .5rem 0;
   }
-  .sound-studio-link:focus-visible {
-    outline: 4px solid #ffdf5d;
-    outline-offset: 4px;
+  .project-details .detail-copy p + p { margin-top: .6rem; }
+  .project-kind { font-size: .82rem; letter-spacing: .04em; }
+  @media (prefers-reduced-motion: reduce) {
+    .project-button { transition: none; }
+    .project-button:hover { transform: none; }
   }
 </style>
 </head>
@@ -83,24 +141,128 @@ _.|o o  |_   ) )
 <div class="ticker" aria-hidden="true"><span>✮ ✧ ✮ ✧ ✮ ✧ ✮ ✧ ✮ ✧ ✧ ✮ ✮ ✧ ✮ ✧ ✮ ✧ ✮ ✧ &nbsp; ✮ ✧ ✮ ✧ ✮ ✧ ✮ ✧ ✮ ✧ ✧ ✮ ✮ ✧ ✮ ✧ ✮ ✧ ✮ ✧</span></div>
 <header class="top">
   <p class="tag">&gt; Past and current projects</p>
-  <h1 class="" data-t="Projects">Projects</h1>
-  <p class="lede">This section will provide information on past and current projects; both personal and employment as well as academic research.</p>
-  <a class="sound-studio-link" href="page5.html" aria-label="Open Sound Studio sensory painting tool">
-    <span aria-hidden="true">✦</span> Open Sound Studio
-  </a>
+  <h1 data-t="Projects">Projects</h1>
+  <p class="lede projects-intro">Explore my research, university, employment and creative technology projects. Each project uses the same layout, with options to view more information or download the available project file.</p>
 </header>
-<section>
-<div class="panel"><h2>Project Details</h2>
-<div class="entry"><span class="chip ">Research Project</span><h3>Undergraduate Thesis</h3><p>This paper focuses on the development of neural network architectures for multi-modal sign language translation services.</p></div>
-<div class="entry"><span class="chip ">Research Project</span><h3>PhD Thesis</h3><p>This proposal builds upon the work of my undergraduate thesis, aiming to create impactful interactive systems using machine learning for gesture recognition.</p></div>
-<div class="entry"><span class="chip ">Research Project</span><h3>Statistical Programming</h3><p>This project was aimed at creating accessible programming resources for visually impaired students, presented at the DigAcc24 conference.</p></div>
-<div class="entry"><span class="chip u">University Project</span><h3>Health Justice for Non-Native Speakers in the UK</h3><p>This project focused on developing a mobile app providing translation services for non-native speakers in the UK, with an AI-powered chatbot and website.</p></div>
-<div class="entry"><span class="chip e">Employment Project</span><h3>Intermission Riptide</h3><p>As an XR Developer with XRStories in collaboration with Riptide Studios, I developed an augmented reality therapy experience using Unity and C#.</p></div>
-<div class="entry"><span class="chip e">Employment Project</span><h3>Captain Cook: Dead Reckoning</h3><p>This project was undertaken with XRStories for the Captain Cook Museum in Whitby.</p></div>
-</div>
+
+<section aria-labelledby="project-list-heading">
+  <div class="panel">
+    <h2 id="project-list-heading">Project Directory</h2>
+    <div class="project-grid">
+
+      <article class="project-card">
+        <span class="chip project-kind">Research Project</span>
+        <h3>Undergraduate Thesis</h3>
+        <p>Neural network architectures for multi-modal sign language translation services.</p>
+        <details class="project-details">
+          <summary>View project info</summary>
+          <div class="detail-copy">
+            <p>This paper focuses on the development of neural network architectures for multi-modal sign language translation services.</p>
+          </div>
+        </details>
+        <div class="project-actions">
+          <a class="project-button" href="data:text/plain;charset=utf-8,Undergraduate%20Thesis%0A%0AResearch%20Project%0A%0AThis%20paper%20focuses%20on%20the%20development%20of%20neural%20network%20architectures%20for%20multi-modal%20sign%20language%20translation%20services." download="undergraduate-thesis-project-info.txt">Download project info</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="chip project-kind">Research Project</span>
+        <h3>PhD Thesis</h3>
+        <p>Interactive systems using machine learning for gesture recognition.</p>
+        <details class="project-details">
+          <summary>View project info</summary>
+          <div class="detail-copy">
+            <p>This proposal builds upon the work of my undergraduate thesis, aiming to create impactful interactive systems using machine learning for gesture recognition.</p>
+          </div>
+        </details>
+        <div class="project-actions">
+          <a class="project-button" href="data:text/plain;charset=utf-8,PhD%20Thesis%0A%0AResearch%20Project%0A%0AThis%20proposal%20builds%20upon%20the%20work%20of%20my%20undergraduate%20thesis%2C%20aiming%20to%20create%20impactful%20interactive%20systems%20using%20machine%20learning%20for%20gesture%20recognition." download="phd-thesis-project-info.txt">Download project info</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="chip project-kind">Research Project</span>
+        <h3>Statistical Programming</h3>
+        <p>Accessible programming resources for visually impaired students.</p>
+        <details class="project-details">
+          <summary>View project info</summary>
+          <div class="detail-copy">
+            <p>This project was aimed at creating accessible programming resources for visually impaired students, presented at the DigAcc24 conference.</p>
+          </div>
+        </details>
+        <div class="project-actions">
+          <a class="project-button" href="data:text/plain;charset=utf-8,Statistical%20Programming%0A%0AResearch%20Project%0A%0AThis%20project%20was%20aimed%20at%20creating%20accessible%20programming%20resources%20for%20visually%20impaired%20students%2C%20presented%20at%20the%20DigAcc24%20conference." download="statistical-programming-project-info.txt">Download project info</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="chip u project-kind">University Project</span>
+        <h3>Health Justice for Non-Native Speakers in the UK</h3>
+        <p>A mobile app concept supporting translation for non-native speakers in the UK.</p>
+        <details class="project-details">
+          <summary>View project info</summary>
+          <div class="detail-copy">
+            <p>This project focused on developing a mobile app providing translation services for non-native speakers in the UK, with an AI-powered chatbot and website.</p>
+          </div>
+        </details>
+        <div class="project-actions">
+          <a class="project-button" href="data:text/plain;charset=utf-8,Health%20Justice%20for%20Non-Native%20Speakers%20in%20the%20UK%0A%0AUniversity%20Project%0A%0AThis%20project%20focused%20on%20developing%20a%20mobile%20app%20providing%20translation%20services%20for%20non-native%20speakers%20in%20the%20UK%2C%20with%20an%20AI-powered%20chatbot%20and%20website." download="health-justice-project-info.txt">Download project info</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="chip e project-kind">Employment Project</span>
+        <h3>Intermission Riptide</h3>
+        <p>An augmented reality therapy experience developed using Unity and C#.</p>
+        <details class="project-details">
+          <summary>View project info</summary>
+          <div class="detail-copy">
+            <p>As an XR Developer with XRStories in collaboration with Riptide Studios, I developed an augmented reality therapy experience using Unity and C#.</p>
+          </div>
+        </details>
+        <div class="project-actions">
+          <a class="project-button" href="data:text/plain;charset=utf-8,Intermission%20Riptide%0A%0AEmployment%20Project%0A%0AAs%20an%20XR%20Developer%20with%20XRStories%20in%20collaboration%20with%20Riptide%20Studios%2C%20I%20developed%20an%20augmented%20reality%20therapy%20experience%20using%20Unity%20and%20C%23." download="intermission-riptide-project-info.txt">Download project info</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="chip e project-kind">Employment Project</span>
+        <h3>Captain Cook: Dead Reckoning</h3>
+        <p>A project developed with XRStories for the Captain Cook Museum in Whitby.</p>
+        <details class="project-details">
+          <summary>View project info</summary>
+          <div class="detail-copy">
+            <p>This project was undertaken with XRStories for the Captain Cook Museum in Whitby.</p>
+          </div>
+        </details>
+        <div class="project-actions">
+          <a class="project-button" href="data:text/plain;charset=utf-8,Captain%20Cook%3A%20Dead%20Reckoning%0A%0AEmployment%20Project%0A%0AThis%20project%20was%20undertaken%20with%20XRStories%20for%20the%20Captain%20Cook%20Museum%20in%20Whitby." download="captain-cook-project-info.txt">Download project info</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="chip project-kind">Creative Technology Project</span>
+        <h3>Sound Studio</h3>
+        <p>An accessible sensory painting tool that explores colour, brush texture, sound and touch.</p>
+        <details class="project-details">
+          <summary>View project info</summary>
+          <div class="detail-copy">
+            <p>Sound Studio is a sensory painting web application designed to make creative interaction more accessible. It separates the tutorial and painting canvas into distinct pages, provides visual brush-texture previews, and includes screen-reader labels for texture choices.</p>
+            <p>The experience combines visual textures with sound and touch feedback. The canvas does not continuously announce pointer locations while painting.</p>
+          </div>
+        </details>
+        <div class="project-actions">
+          <a class="project-button" href="page5.html">Open Sound Studio</a>
+          <a class="project-button secondary" href="page5.html" download="Sound-Studio.html">Download project</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
 </section>
-<section>
-<h2>Image Gallery</h2>
+
+<section aria-labelledby="gallery-heading">
+<h2 id="gallery-heading">Project Gallery</h2>
 <div class="gal">
 <figure><img src="../assets/images/desktop.png" alt="Project screenshot on desktop" loading="lazy"></figure>
 <figure><video controls preload="metadata"><source src="../assets/images/riptide.mp4" type="video/mp4"></video><figcaption>Intermission Riptide demo</figcaption></figure>
