@@ -132,15 +132,18 @@ footer{border-top:1px dashed #3a2f4a;padding:26px 0 8px;display:flex;justify-con
 footer .row{display:flex;gap:20px}
 .cur::after{content:"█";color:var(--pink);animation:bl 1s steps(2) infinite;margin-left:4px}
 
-/* Hacker-style boot screen */
+/* Boot screen: an ASCII cat rolls across the screen */
 #boot{position:fixed;inset:0;z-index:100;background:var(--void);display:none;align-items:center;justify-content:center;padding:24px;transition:opacity .6s}
 .booting #boot{display:flex}
-#boot pre{
-  margin:0;color:var(--ice);text-shadow:0 0 8px var(--ice),0 0 18px rgba(255,251,0,.35);
-  font:20px/1.9 var(--tech);letter-spacing:.035em;white-space:pre-wrap;max-width:680px;width:100%;
-}
 #boot small{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom,0px));color:var(--dim);font:14px var(--tech);letter-spacing:.08em;text-transform:uppercase}
 #boot.out{opacity:0;pointer-events:none}
+.roll-lane{position:fixed;left:0;right:0;top:50%;height:150px;margin-top:-75px;overflow:hidden}
+.roll-cat{position:absolute;left:0;bottom:0;animation:roll-across 3s linear forwards}
+#boot .roll-cat pre{display:block;margin:0;width:auto;max-width:none;white-space:pre;font:22px/1.15 var(--tech);color:var(--ice);text-shadow:0 0 8px var(--ice),0 0 18px var(--pink);transform-origin:50% 55%;animation:roll-spin 3s linear forwards}
+.roll-yarn{position:absolute;left:0;bottom:48px;width:0;height:0;border-top:2px dashed var(--pink);box-shadow:0 0 8px var(--pink);animation:roll-yarn 3s linear forwards}
+@keyframes roll-across{from{transform:translateX(-180px)}to{transform:translateX(calc(100vw + 20px))}}
+@keyframes roll-spin{to{transform:rotate(1080deg)}}
+@keyframes roll-yarn{to{width:100vw}}
 
 .cat-caption{color:var(--pink);font-size:14px;text-align:center;letter-spacing:2px;text-shadow:0 0 8px var(--pink);margin:0;animation:bl 1.4s steps(2) infinite}
 .cat-heading{color:var(--ice);font:12px var(--tech);text-align:center;letter-spacing:1px;margin:0 0 8px;text-shadow:0 0 8px var(--ice)}
@@ -153,7 +156,6 @@ footer .row{display:flex;gap:20px}
   .lede,.about p{font-size:17px}
   h1{font-size:clamp(48px,12vw,76px)}
   nav .links{gap:14px}
-  #boot pre{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -218,7 +220,7 @@ body.cat-sprint .avatar{transition:transform .9s cubic-bezier(.2,.8,.2,1);transf
       \    /\
        )  ( ')
       (  /  )
-       \(__)|
+       \(__)|</pre>
   <pre class="art-b">   .-.
   (o o)   beep
    |=|   boop
@@ -240,7 +242,16 @@ _.|o o  |_   ) )
 </div>
 <div id="game-message" role="status" aria-live="polite"></div>
 
-<div id="boot" aria-hidden="true"><pre id="bootText"></pre><small>click to skip</small></div>
+<div id="boot" aria-hidden="true">
+  <div class="roll-lane">
+    <div class="roll-yarn"></div>
+    <div class="roll-cat"><pre> /\___/\
+(  o o  )
+(  =^=  )
+ (_____)</pre></div>
+  </div>
+  <small>click to skip</small>
+</div>
 
 <div class="wrap">
   <nav>
@@ -444,19 +455,11 @@ _.|o o  |_   ) )
     });
   }
 
-  // one-off boot sequence on load
+  // one-off boot: an ASCII cat rolls across the screen
   var boot = document.getElementById("boot");
   if(reduce){ return; }
   document.documentElement.classList.add("booting");
-  var lines = [
-    "> init poppyfynes.sys",
-    "> stealing GPU resources from Sam Altman ....... ok",
-    "> Shorting NVIDIA stocks .................. ok",
-    "> calibrating glowing stars ✦ ✧ ✮ ......... ok",
-    "> connection established.",
-    "> welcome."
-  ];
-  var out = document.getElementById("bootText"), li = 0, ci = 0, done = false;
+  var done = false;
   function finish(){
     if(done) return; done = true;
     boot.classList.add("out");
@@ -464,14 +467,7 @@ _.|o o  |_   ) )
   }
   boot.addEventListener("click", finish);
   window.addEventListener("keydown", finish);
-  (function type(){
-    if(done) return;
-    if(li >= lines.length){ setTimeout(finish, 500); return; }
-    var l = lines[li];
-    if(ci <= l.length){ out.textContent = lines.slice(0,li).join("\n") + (li?"\n":"") + l.slice(0,ci) + "█"; ci++; setTimeout(type, 14); }
-    else { li++; ci = 0; setTimeout(type, 160); }
-  })();
-  setTimeout(finish, 4500);
+  setTimeout(finish, 3300);
 })();
 </script>
 
