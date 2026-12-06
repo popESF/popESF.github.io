@@ -120,3 +120,24 @@ h1{font:400 clamp(44px,8vw,78px)/1.05 var(--disp);margin:2px 0 10px;color:#fff;t
 @media (max-width:1330px){
   .psp{position:static; width:min(260px,70%); margin:10px auto}
 }
+
+/* ---- guestbook call-to-action button ---- */
+.gb-cta{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;
+  width:min(100%,520px);box-sizing:border-box;margin:16px auto;padding:18px 28px 14px;
+  text-align:center;text-decoration:none;color:#fff;
+  background:linear-gradient(180deg,#ff8fd0 0%,#e0208f 55%,#b4106e 100%);
+  border:4px solid;border-color:#ffd6ee #7a0a4a #7a0a4a #ffd6ee;border-radius:16px;
+  box-shadow:0 0 0 3px #fff,6px 7px 0 3px rgba(122,26,74,.45);
+  animation:gbpulse 1.8s ease-in-out infinite}
+.gb-cta:hover,.gb-cta:focus-visible{animation:none;transform:scale(1.04) rotate(-1deg);filter:brightness(1.08)}
+.gb-cta:active{transform:scale(.98)}
+.gb-cta:focus-visible{outline:3px dotted #ffe85c;outline-offset:5px}
+.gb-main{font:400 clamp(26px,4.4vw,40px)/1.05 var(--disp);text-shadow:3px 3px 0 #7a1a4a,-1px -1px 0 #ff9ad9}
+.gb-sub{font:22px var(--pix);color:#ffe85c;text-shadow:1px 1px 0 #7a1a4a}
+.gb-burst{position:absolute;right:-24px;top:-34px;width:88px;height:88px;display:grid;place-items:center;
+  font:400 16px var(--disp);color:#7a1a4a;background:#ffe85c;transform:rotate(14deg);
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  padding-top:8px;box-sizing:border-box;animation:gbwiggle 1.2s ease-in-out infinite}
+@keyframes gbpulse{50%{transform:scale(1.035)}}
+@keyframes gbwiggle{0%,100%{transform:rotate(10deg) scale(1)}50%{transform:rotate(20deg) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.gb-cta,.gb-burst{animation:none}}
