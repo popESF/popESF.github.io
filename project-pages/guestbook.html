@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guestbook | Poppy Fynes</title>
+<meta name="description" content="Sign the guestbook on Poppy Fynes' website.">
+<link rel="icon" href="assets/images/1311.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Coiny&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/y2k.css">
+<link rel="stylesheet" href="css/guestbook.css">
+</head>
+<body>
+<div id="page" data-page="sub">
+<main class="desktop">
+  <section class="win page-hero v-plum" aria-label="Guestbook">
+    <div class="title"><img src="assets/stickers/bt-12.png" alt=""><span>C:\My Work\Guestbook</span><div class="tb" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">▫</button><button tabindex="-1">x</button></div></div>
+    <div class="menubar" aria-hidden="true"><span><u>F</u>ile</span> <span><u>E</u>dit</span> <span><u>V</u>iew</span> <span><u>G</u>o</span></div>
+    <div class="body">
+      <div class="screen">
+        <p class="tag">&gt; Leave your mark</p>
+        <h1>Guestbook</h1>
+        <p class="lede">Sign the wall! Every message stays here for good. Say hi, share a favourite cat, or leave a pixel heart.</p>
+      </div>
+      <div class="controls"><a class="btn" href="index.html">&larr; Back to portfolio</a></div>
+    </div>
+  </section>
+
+  <section class="tv-section" aria-label="Sign the guestbook">
+    <div class="tv">
+      <div class="tv-glass"></div>
+      <div class="tv-screen">
+        <h2 class="gb-title">~ SIGN THE WALL ~</h2>
+        <div class="gb-list" id="gb-list" role="log" aria-live="polite" tabindex="0">
+          <p class="gb-note">Tuning in...</p>
+        </div>
+        <form class="gb-form" id="gb-form" autocomplete="off">
+          <div class="gb-row">
+            <label for="gb-name">Name</label>
+            <input id="gb-name" type="text" maxlength="30" required placeholder="your name or handle">
+          </div>
+          <label class="sr" for="gb-msg">Message</label>
+          <textarea id="gb-msg" maxlength="300" rows="3" required placeholder="leave a message..."></textarea>
+          <div class="gb-trap" aria-hidden="true"><label>Leave this empty <input id="gb-website" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <div class="gb-row gb-end">
+            <span id="gb-count">0/300</span>
+            <button class="btn" id="gb-send" type="submit">Sign!</button>
+          </div>
+          <p class="gb-status" id="gb-status" aria-live="polite"></p>
+        </form>
+      </div>
+      <img class="tv-frame" src="assets/images/tv-frame.png" alt="">
+    </div>
+  </section>
+
+  <div class="logo" aria-hidden="true">Poppy Fynes<small>Doctoral Edition 98</small></div>
+</main>
+</div>
+
+<script src="js/playlist.js"></script>
+<script src="js/y2k.js"></script>
+<script src="js/player.js"></script>
+<script src="js/guestbook.js"></script>
+</body>
+</html>
