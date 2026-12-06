@@ -90,3 +90,14 @@ h1{font:400 clamp(44px,8vw,78px)/1.05 var(--disp);margin:2px 0 10px;color:#fff;t
   .avatar{margin:0 auto}
   .cards{grid-template-columns:1fr}
 }
+#hero .screen {
+  background: #f3e3ee;          /* soft pink-lilac; swap for any colour */
+  color: #3a1530;
+  border-color: #c9a3bd;
+}
+#hero .screen h1 { color: #7a1a4a; text-shadow: 2px 2px 0 #fff; }
+#hero .screen .tag,
+#hero .screen .lede { color: #3a1530; }
+#hero .cat-widget { background: #fbeff6; }
+#hero .cat-heading,
+#hero .cat-caption { color: #7a1a4a; }
