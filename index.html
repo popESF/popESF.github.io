@@ -8,67 +8,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Coiny&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/y2k.css">
 <style>
-:root{
-  --sky:#7fb2e6; --maroon:#8c1448; --maroon2:#c2406f; --plum:#6f5a8a; --mauve:#86656c;
-  --face:#cbc3d0; --hi:#f4eef8; --lo:#6d6574; --ink:#1d1424; --pink:#f6c6ea;
-  --ui:Tahoma,"MS Sans Serif",Verdana,sans-serif; --pix:"VT323",monospace; --disp:"Coiny",cursive;
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);
-}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:12px}
-body{margin:0;background:var(--sky);color:var(--ink);font:15px/1.55 var(--ui);min-height:100vh;padding-bottom:70px}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.22;mix-blend-mode:multiply;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
-a{color:#5b1a8f}
-:focus-visible{outline:1px dotted #000;outline-offset:2px;box-shadow:0 0 0 2px #fff}
-::selection{background:var(--maroon);color:#fff}
-
 /* desktop icons */
 .icons{position:fixed;left:8px;top:10px;display:flex;flex-direction:column;gap:14px;z-index:5;width:92px}
-.icon{display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;text-decoration:none;font-size:13px;line-height:1.2;text-shadow:1px 1px 0 #3d5f94,0 0 6px #3d5f94;padding:4px;border:1px dotted transparent;background:none;font-family:var(--ui);cursor:pointer}
+.icon{display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;text-decoration:none;font-size:13px;line-height:1.2;text-shadow:1px 1px 0 #3d5f94,0 0 6px #3d5f94;padding:4px;border:1px dotted transparent}
 .icon:hover,.icon:focus-visible{border-color:#fff;background:rgba(140,20,72,.45)}
-.icon b{font-size:38px;line-height:1.1;filter:saturate(.8) drop-shadow(2px 2px 0 rgba(60,40,110,.35))}
-
-/* windows */
-.desktop{max-width:880px;margin:0 auto;padding:22px 16px 20px 112px;display:flex;flex-direction:column;gap:30px;position:relative}
-.win{position:relative;background:var(--face);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);box-shadow:3px 3px 0 #1d1424,0 0 0 1px #1d1424;padding:3px}
-.win.top{z-index:20}
-.title{display:flex;align-items:center;gap:8px;padding:4px 5px 4px 8px;color:#fff;font:700 15px var(--ui);background:linear-gradient(90deg,var(--bar,var(--maroon)),var(--bar2,var(--maroon2)));cursor:grab;user-select:none;touch-action:none}
-.title span{flex:1;text-shadow:1px 1px 0 rgba(0,0,0,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tb{display:flex;gap:2px}
-.tb button{width:22px;height:20px;padding:0;font:700 12px/1 var(--ui);color:var(--ink);background:var(--face);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);cursor:pointer}
-.tb button:active{border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
-.menubar{display:flex;gap:16px;padding:3px 8px;font-size:14px;border-bottom:1px solid var(--lo)}
-.menubar u{text-decoration:underline}
-.body{padding:12px}
-.sunk{border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:#fff}
-.btn{display:inline-block;font:14px var(--ui);color:var(--ink);text-decoration:none;background:var(--face);padding:5px 14px;border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);box-shadow:1px 1px 0 #1d1424;cursor:pointer}
-.btn:active{border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.icon img{width:48px;height:48px;object-fit:contain;margin-bottom:2px;filter:drop-shadow(2px 2px 0 rgba(60,40,110,.35))}
+.desktop{padding-left:112px}
 
 /* hero / media player */
-#hero{--bar:#7d0f3e;--bar2:#b83564}
 #hero .body{background:#a8486a;padding:10px}
 .screen{background:#000;color:var(--pink);display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center;padding:26px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
 .cat-heading{font:18px var(--pix);color:#ffe85c;margin:0 0 6px;text-align:center}
 .cat-caption{font:18px var(--pix);color:var(--pink);margin:6px 0 0;text-align:center;animation:bl 1.2s steps(2) infinite}
 @keyframes bl{50%{opacity:.2}}
 .avatar{position:relative;z-index:30;width:200px;height:200px;background:#1a0a18;border:2px solid var(--maroon2);cursor:crosshair;transition:transform .28s cubic-bezier(.2,.8,.2,1);overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:auto;filter:contrast(1.1) saturate(.85)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.1) saturate(.85)}
 .tag{font:22px var(--pix);color:#ffe85c;margin:0}
 h1{font:400 clamp(44px,8vw,78px)/1.05 var(--disp);margin:2px 0 10px;color:#fff;text-shadow:3px 0 #ff4fd8,-3px 0 #4fd8ff}
 .lede{font-size:16px;margin:0;max-width:52ch;color:#f3e9f7}
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 4px 2px;color:#fff;font:20px var(--pix)}
 .controls .grow{flex:1;min-width:120px}
 .readout{background:#000;color:#ffe85c;padding:0 8px;font:20px var(--pix);border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
-#cv-status{display:none;margin:0 0 0 0;padding:10px;color:var(--ink)}
+#cv-status{display:none;padding:10px;color:var(--ink)}
 #cv-status.active{display:block}
 .prog{height:18px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:#fff;margin:8px 0;padding:2px}
 .prog span{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--maroon) 0 10px,transparent 10px 13px);transition:width .2s}
 #cv-final{display:none}
 
 /* about */
-#about{--bar:#5d4a7c;--bar2:#8e78ad}
 .about{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px;align-items:start}
 .about p{margin:0 0 12px;max-width:62ch}
 .about .sunk{padding:14px 16px}
@@ -77,41 +46,23 @@ h1{font:400 clamp(44px,8vw,78px)/1.05 var(--disp);margin:2px 0 10px;color:#fff;t
 .about-image figcaption{font-size:12px;text-align:center;margin-top:4px}
 .photo-reaction{position:absolute;z-index:4;left:var(--x);top:var(--y);pointer-events:none;color:#e0208f;font:22px/1 var(--pix);white-space:nowrap;text-shadow:1px 1px 0 #fff;animation:pop 1.2s ease-out forwards}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,0) scale(.5)}20%{opacity:1;transform:translate(-50%,-10px) scale(1.2)}100%{opacity:0;transform:translate(-50%,-70px) scale(.8)}}
-.statusbar{display:flex;gap:6px;padding:3px 3px 0;font-size:12px}
-.statusbar span{flex:1;padding:2px 6px;border:1px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
 
 /* projects explorer */
-#work{--bar:#7d0f3e;--bar2:#b83564}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .card{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--ink);padding:12px 10px;border:1px solid transparent}
 .card:hover,.card:focus-visible{background:#e8cfe0;border:1px dotted var(--maroon)}
-.card b{font-size:46px;line-height:1.1}
+.card img{width:64px;height:64px;object-fit:contain}
 .card h3{font:700 16px var(--ui);margin:6px 0 4px;color:var(--maroon)}
 .card p{margin:0;font-size:13px;color:#3d3347}
 
 /* message */
-#contact{--bar:#6b4a60;--bar2:#98707f}
 #contact .body{background:var(--mauve);color:#fff}
 #contact .sunk{background:#9a767d;color:#fff;padding:14px;border-color:#33202a #c9a8b0 #c9a8b0 #33202a}
 #contact a{color:#ffe85c}
 #contact h2{font:400 26px var(--disp);margin:0 0 8px;color:#fff}
 #contact p{margin:0 0 8px}
-
-/* taskbar */
-.taskbar{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;align-items:center;gap:6px;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));background:#e9b9de;border-top:2px solid #fff;box-shadow:0 -1px 0 #9a6a8f}
-.start{font:700 16px var(--ui);display:flex;align-items:center;gap:6px;padding:3px 12px;color:var(--ink);background:var(--face);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);box-shadow:1px 1px 0 #1d1424;cursor:pointer}
-.start[aria-expanded=true]{border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
-.tasks{display:flex;gap:4px;flex:1;overflow:hidden}
-.tasks a{font-size:13px;color:var(--ink);text-decoration:none;padding:4px 10px;background:var(--face);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);white-space:nowrap}
-.clock{font:15px var(--ui);padding:3px 10px;border:1px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);color:#3d2a45}
-.menu{display:none;position:fixed;left:6px;bottom:calc(46px + env(safe-area-inset-bottom,0px));z-index:101;width:210px;background:var(--face);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);box-shadow:3px 3px 0 #1d1424}
-.menu.open{display:block}
-.menu a{display:block;padding:8px 14px;color:var(--ink);text-decoration:none}
-.menu a:hover,.menu a:focus-visible{background:var(--maroon);color:#fff}
-
-/* watermark */
-.logo{text-align:right;color:#fff;opacity:.85;font:700 italic 44px/1 Arial,sans-serif;letter-spacing:-2px;text-shadow:2px 2px 0 #ff9ee6,-2px -1px 0 #9edcff;margin:6px 6px 0;user-select:none}
-.logo small{display:block;font-size:20px;letter-spacing:0}
+.contact-btns{display:flex;gap:12px;align-items:center}
+.contact-btns img{width:36px;height:36px;object-fit:contain}
 
 /* message popup + boot */
 #msg{position:fixed;z-index:120;left:50%;top:40%;transform:translate(-50%,-50%);width:min(92vw,380px);display:none}
@@ -120,40 +71,73 @@ h1{font:400 clamp(44px,8vw,78px)/1.05 var(--disp);margin:2px 0 10px;color:#fff;t
 #boot{position:fixed;inset:0;z-index:200;background:#000;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;font-family:var(--pix);transition:opacity .5s}
 .booting #boot{display:flex}
 #boot.out{opacity:0;pointer-events:none}
+#boot img{width:72px;height:72px;object-fit:contain}
 #boot .big{font:700 italic 52px Arial,sans-serif;letter-spacing:-2px;text-shadow:3px 3px 0 #ff4fd8,-3px -2px 0 #4fd8ff}
 #boot .bar{width:min(70vw,300px);height:18px;border:2px solid #fff;padding:2px}
 #boot .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#ff4fd8 0 12px,transparent 12px 15px);animation:load 2.6s steps(20) forwards}
 @keyframes load{to{width:100%}}
 #boot small{font-size:20px;color:#9edcff}
 
+
+/* big creative portfolio button */
+.dock{position:fixed;left:8px;top:10px;bottom:56px;width:150px;z-index:5;display:flex;flex-direction:column;gap:10px;overflow-y:auto;scrollbar-width:none}
+.dock::-webkit-scrollbar{display:none}
+.dock .icons{position:static;width:92px;flex:none}
+.cta{position:relative;flex:none;display:block;width:150px;text-align:center;text-decoration:none;color:#fff;margin:6px 0 4px}
+.cta .ring{position:absolute;left:0;top:0;width:150px;height:150px;animation:spin 5s linear infinite;pointer-events:none;overflow:visible;filter:drop-shadow(2px 2px 0 rgba(60,0,20,.45))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cta .face{display:block;width:150px;height:150px;padding:20px 16px;transition:transform .2s;animation:bob 1.6s ease-in-out infinite}
+.cta .face img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(2px 3px 0 rgba(60,40,110,.4))}
+@keyframes bob{50%{transform:scale(1.08) rotate(-3deg)}}
+.cta:hover .face,.cta:focus-visible .face{transform:scale(1.15)}
+.cta .lab{display:block;font:400 21px/1.1 var(--disp);text-shadow:2px 2px 0 var(--maroon),-1px -1px 0 #ff4fd8}
+.cta .click{display:block;font:22px var(--pix);color:#ffe85c;text-shadow:1px 1px 0 #3d5f94;animation:bl 1s steps(2) infinite}
+.cta:focus-visible{outline-offset:4px}
+
+/* phone music player */
+.phone-player{position:fixed;right:12px;top:10px;width:250px;z-index:6}
+.phone-player .body{background:#a8486a;padding:8px 8px 10px}
+.phone{position:relative;width:100%;aspect-ratio:272/471;background:none}
+.phone .hole{position:absolute;left:12.5%;top:11.46%;width:72.06%;height:38.85%;background:#000;overflow:hidden}
+.phone .hole>div{width:200%;height:200%;transform:scale(.5);transform-origin:0 0}
+.phone .hole iframe{display:block;width:100%;height:100%;border:0}
+.phone>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.phone button{position:absolute;background:transparent;border:0;border-radius:40%;cursor:pointer;padding:0}
+.phone button:hover:not(:disabled),.phone button:focus-visible{background:rgba(255,255,255,.45);box-shadow:0 0 0 2px #fff}
+#pl-prev{left:9.93%;top:57.32%;width:12.5%;height:9.77%}
+#pl-play{left:35.29%;top:57.75%;width:27.94%;height:9.77%}
+#pl-next{left:77.21%;top:57.32%;width:12.5%;height:9.77%}
+.now{background:#000;color:#ffe85c;font:19px/1.15 var(--pix);padding:3px 8px;margin-top:8px;min-height:2.4em;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);overflow:hidden}
+@media(max-width:1330px){.phone-player{position:static;width:min(260px,100%);margin:0 auto 20px}}
 @media(max-width:760px){
+  .dock{position:static;width:auto;flex-direction:column;align-items:center;overflow:visible}
   .icons{position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;width:auto;padding:10px 8px 0;gap:6px}
   .desktop{padding:12px}
   .screen,.about{grid-template-columns:1fr}
   .avatar{margin:0 auto}
   .cards{grid-template-columns:1fr}
-  .tasks{display:none}
-  .logo{font-size:32px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="boot" aria-hidden="true"><div class="big">Poppy 98</div><div class="bar"><i></i></div><small>starting up... click to skip</small></div>
+<div id="boot" aria-hidden="true"><img src="assets/stickers/ic-64.png" alt=""><div class="big">Poppy 98</div><div class="bar"><i></i></div><small>starting up... click to skip</small></div>
 
+<div class="dock">
 <nav class="icons" aria-label="Desktop shortcuts">
-  <a class="icon" href="#about"><b>📄</b>About Me</a>
-  <a class="icon" href="#work"><b>📁</b>My Work</a>
-  <a class="icon" href="https://poppyfynes.com/project-pages/page1.html"><b>🏆</b>Awards</a>
-  <a class="icon" href="https://www.linkedin.com/in/poppy-fynes-700a9b183/"><b>🌐</b>LinkedIn</a>
-  <a class="icon" href="https://github.com/popESF"><b>💾</b>GitHub</a>
-  <a class="icon" href="mailto:poppy.fynes@york.ac.uk"><b>✉️</b>Contact Me</a>
+  <a class="icon" href="#about"><img src="assets/stickers/ic-16.png" alt="">About Me</a>
+  <a class="icon" href="#work"><img src="assets/stickers/ic-15.png" alt="">My Work</a>
+  <a class="icon" href="project-pages/page1.html"><img src="assets/stickers/bt-21.png" alt="">Awards</a>
+  <a class="icon" href="https://www.linkedin.com/in/poppy-fynes-700a9b183/"><img src="assets/stickers/ic-29.png" alt="">LinkedIn</a>
+  <a class="icon" href="https://github.com/popESF"><img src="assets/stickers/ic-25.png" alt="">GitHub</a>
+  <a class="icon" href="mailto:poppy.fynes@york.ac.uk"><img src="assets/stickers/ic-37.png" alt="">Contact Me</a>
 </nav>
+<a class="cta" href="creative.html" aria-label="Visit my creative portfolio"><svg class="ring" viewBox="0 0 150 150" aria-hidden="true"><path d="M75 8 A67 67 0 1 1 22 34" fill="none" stroke="#e0102b" stroke-width="9" stroke-linecap="round"/><path d="M6 24 L30 50 L38 20 Z" fill="#e0102b" stroke="#e0102b" stroke-width="4" stroke-linejoin="round" transform="rotate(-8 22 34)"/></svg><span class="face"><img src="assets/stickers/cat-beret.png" alt=""></span><span class="lab">Creative Portfolio</span><span class="click">CLICK ME!</span></a>
+</div>
 
 <main class="desktop">
-  <section class="win" id="hero" aria-label="Introduction">
+  <section class="win v-maroon" id="hero" aria-label="Introduction">
     <div class="title"><span>Poppy Fynes - Windows Media Player</span><div class="tb" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">▫</button><button tabindex="-1">x</button></div></div>
-    <div class="menubar" aria-hidden="true"><u>F</u>ile <span><u>V</u>iew</span> <span><u>P</u>lay</span> <span><u>T</u>ools</span> <span><u>H</u>elp</span></div>
+    <div class="menubar" aria-hidden="true"><span><u>F</u>ile</span> <span><u>V</u>iew</span> <span><u>P</u>lay</span> <span><u>T</u>ools</span> <span><u>H</u>elp</span></div>
     <div class="body">
       <div class="screen">
         <div class="cat-widget">
@@ -183,8 +167,8 @@ h1{font:400 clamp(44px,8vw,78px)/1.05 var(--disp);margin:2px 0 10px;color:#fff;t
     </div>
   </section>
 
-  <section class="win" id="about" aria-label="About me">
-    <div class="title"><span>About Me.txt - Notepad</span><div class="tb" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">▫</button><button tabindex="-1">x</button></div></div>
+  <section class="win v-plum" id="about" aria-label="About me">
+    <div class="title"><img src="assets/stickers/ic-16.png" alt=""><span>About Me.txt - Notepad</span><div class="tb" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">▫</button><button tabindex="-1">x</button></div></div>
     <div class="menubar" aria-hidden="true"><span><u>F</u>ile</span> <span><u>E</u>dit</span> <span><u>S</u>earch</span> <span><u>H</u>elp</span></div>
     <div class="body about">
       <div class="sunk">
@@ -198,27 +182,27 @@ h1{font:400 clamp(44px,8vw,78px)/1.05 var(--disp);margin:2px 0 10px;color:#fff;t
     </div>
   </section>
 
-  <section class="win" id="work" aria-label="My work">
-    <div class="title"><span>C:\My Work\My Projects</span><div class="tb" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">▫</button><button tabindex="-1">x</button></div></div>
+  <section class="win v-maroon" id="work" aria-label="My work">
+    <div class="title"><img src="assets/stickers/ic-15.png" alt=""><span>C:\My Work\My Projects</span><div class="tb" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">▫</button><button tabindex="-1">x</button></div></div>
     <div class="menubar" aria-hidden="true"><span><u>F</u>ile</span> <span><u>E</u>dit</span> <span><u>V</u>iew</span> <span><u>G</u>o</span></div>
     <div class="body sunk" style="margin:6px">
       <div class="cards">
-        <a class="card" href="https://poppyfynes.com/project-pages/page1.html"><b aria-hidden="true">🏆</b><h3>Awards</h3><p>My current and previous achievements, awards, and commendations.</p></a>
-        <a class="card" href="https://poppyfynes.com/project-pages/page2.html"><b aria-hidden="true">💼</b><h3>Work Experience</h3><p>Learn more about my previous work experiences.</p></a>
-        <a class="card" href="https://poppyfynes.com/project-pages/page3.html"><b aria-hidden="true">🧩</b><h3>Projects</h3><p>Previous projects I have worked on.</p></a>
+        <a class="card" href="project-pages/page1.html"><img src="assets/stickers/bt-21.png" alt=""><h3>Awards</h3><p>My current and previous achievements, awards, and commendations.</p></a>
+        <a class="card" href="project-pages/page2.html"><img src="assets/stickers/ic-17.png" alt=""><h3>Work Experience</h3><p>Learn more about my previous work experiences.</p></a>
+        <a class="card" href="project-pages/page3.html"><img src="assets/stickers/ic-63.png" alt=""><h3>Projects</h3><p>Previous projects I have worked on.</p></a>
       </div>
     </div>
     <div class="statusbar"><span>3 object(s)</span><span>My Computer</span></div>
   </section>
 
-  <section class="win" id="contact" aria-label="Contact">
-    <div class="title"><span>Message</span><div class="tb" aria-hidden="true"><button tabindex="-1">x</button></div></div>
+  <section class="win v-mauve" id="contact" aria-label="Contact">
+    <div class="title"><img src="assets/stickers/ic-37.png" alt=""><span>Message</span><div class="tb" aria-hidden="true"><button tabindex="-1">x</button></div></div>
     <div class="body">
       <div class="sunk">
         <h2>Contact Me</h2>
         <p>Accessibility consultation, research chats, robots, cats: all welcome.</p>
         <p><a href="mailto:poppy.fynes@york.ac.uk">poppy.fynes@york.ac.uk</a><br><a href="https://github.com/popESF">github.com/popESF</a></p>
-        <a class="btn" href="mailto:poppy.fynes@york.ac.uk" style="color:var(--ink)">Send email</a>
+        <div class="contact-btns"><a class="btn" href="mailto:poppy.fynes@york.ac.uk">Send email</a><img src="assets/stickers/bt-22.png" alt=""></div>
       </div>
     </div>
   </section>
@@ -226,45 +210,52 @@ h1{font:400 clamp(44px,8vw,78px)/1.05 var(--disp);margin:2px 0 10px;color:#fff;t
   <div class="logo" aria-hidden="true">Poppy Fynes<small>Doctoral Edition 98</small></div>
 </main>
 
-<div class="win" id="msg" role="alertdialog" aria-labelledby="msg-title">
-  <div class="title" style="--bar:#5d4a7c;--bar2:#8e78ad"><span id="msg-title">Space Cat</span></div>
+<aside class="win v-maroon phone-player" aria-label="Music player">
+  <div class="title"><img src="assets/stickers/ic-13.png" alt=""><span>Poppy FM - Media Player</span><div class="tb" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">x</button></div></div>
+  <div class="body">
+    <div class="phone">
+      <div class="hole"><div><div id="pl-yt"></div></div></div>
+      <img src="assets/stickers/phone-frame.png" alt="">
+      <button id="pl-prev" type="button" aria-label="Previous song"></button>
+      <button id="pl-play" type="button" aria-label="Play"></button>
+      <button id="pl-next" type="button" aria-label="Next song"></button>
+    </div>
+    <div class="now" id="pl-now" aria-live="polite">Loading...</div>
+  </div>
+</aside>
+
+<div class="win v-plum" id="msg" role="alertdialog" aria-labelledby="msg-title">
+  <div class="title"><span id="msg-title">Space Cat</span></div>
   <div class="body"><p id="msg-text"></p><div style="text-align:center"><button class="btn" id="msg-ok" type="button">OK</button></div></div>
 </div>
 
 <div class="menu" id="menu" role="menu">
-  <a href="#about" role="menuitem">About Me</a>
-  <a href="#work" role="menuitem">My Work</a>
-  <a href="https://www.linkedin.com/in/poppy-fynes-700a9b183/" role="menuitem">LinkedIn</a>
-  <a href="https://github.com/popESF" role="menuitem">GitHub</a>
-  <a href="mailto:poppy.fynes@york.ac.uk" role="menuitem">Contact Me</a>
+  <a href="#about" role="menuitem"><img src="assets/stickers/ic-16.png" alt="">About Me</a>
+  <a href="#work" role="menuitem"><img src="assets/stickers/ic-15.png" alt="">My Work</a>
+  <a href="https://www.linkedin.com/in/poppy-fynes-700a9b183/" role="menuitem"><img src="assets/stickers/ic-29.png" alt="">LinkedIn</a>
+  <a href="https://github.com/popESF" role="menuitem"><img src="assets/stickers/ic-25.png" alt="">GitHub</a>
+  <a href="mailto:poppy.fynes@york.ac.uk" role="menuitem"><img src="assets/stickers/ic-37.png" alt="">Contact Me</a>
 </div>
 <footer class="taskbar">
-  <button class="start" id="start" type="button" aria-expanded="false" aria-controls="menu">&#10070; Start</button>
+  <button class="start" id="start" type="button" aria-expanded="false" aria-controls="menu"><img src="assets/stickers/ic-64.png" alt="">Start</button>
   <div class="tasks"><a href="#hero">Poppy Fynes</a><a href="#about">About Me.txt</a><a href="#work">My Projects</a><a href="#contact">Message</a></div>
   <div class="clock" id="clock">8:52 PM</div>
 </footer>
 
+<script src="js/y2k.js"></script>
+<script src="js/playlist.js"></script>
+<script src="js/player.js"></script>
 <script>
 (function(){
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function(id){return document.getElementById(id);};
-
-  // clock
-  function tick(){$("clock").textContent=new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});}
-  tick(); setInterval(tick,15000);
-
-  // start menu
-  var start=$("start"), menu=$("menu");
-  function setMenu(o){menu.classList.toggle("open",o);start.setAttribute("aria-expanded",o);}
-  start.addEventListener("click",function(e){e.stopPropagation();setMenu(!menu.classList.contains("open"));});
-  document.addEventListener("click",function(){setMenu(false);});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape"){setMenu(false);hideMsg();}});
 
   // message box (space cat 8-ball)
   var msg=$("msg");
   function say(t){$("msg-text").textContent=t;msg.classList.add("show");$("msg-ok").focus();}
   function hideMsg(){msg.classList.remove("show");}
   $("msg-ok").addEventListener("click",hideMsg);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")hideMsg();});
   var answers=["The stars say yes. Probably.","Ask again after snacks.","The cosmic tuna is aligned in your favour.","Outlook fuzzy. Cat is sitting on the telescope.","Absolutely. The moon has signed the paperwork.","Nope. I knocked the answer off the table.","The universe says: hydrate first.","A mysterious paw points to... maybe.","Yes, but only if you believe in yourself (and treats).","404: certainty not found. Try again after a nap."];
   var cat=$("space-cat");
   function ask(){say(answers[Math.floor(Math.random()*answers.length)]);}
@@ -313,24 +304,6 @@ h1{font:400 clamp(44px,8vw,78px)/1.05 var(--disp);margin:2px 0 10px;color:#fff;t
       if(i<lines.length)setTimeout(step,550);
       else{$("cv-final").style.display="block";btn.textContent="CV unlocked ✓";$("ready").textContent="Ready";run=false;}
     })();
-  });
-
-  // drag windows by title bar (desktop only)
-  var drag=null;
-  document.querySelectorAll(".desktop .title").forEach(function(t){
-    var w=t.parentNode,ox=0,oy=0;
-    t.addEventListener("pointerdown",function(e){
-      if(innerWidth<760||e.target.closest("button"))return;
-      var m=/translate\(([-\d.]+)px,([-\d.]+)px\)/.exec(w.style.transform)||[0,0,0];
-      drag={w:w,sx:e.clientX-m[1],sy:e.clientY-m[2]};
-      document.querySelectorAll(".win.top").forEach(function(x){x.classList.remove("top");});
-      w.classList.add("top");t.setPointerCapture(e.pointerId);t.style.cursor="grabbing";
-    });
-    t.addEventListener("pointermove",function(e){
-      if(!drag||drag.w!==w)return;
-      w.style.transform="translate("+(e.clientX-drag.sx)+"px,"+(e.clientY-drag.sy)+"px)";
-    });
-    t.addEventListener("pointerup",function(){drag=null;t.style.cursor="";});
   });
 
   // boot screen
