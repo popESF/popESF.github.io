@@ -101,3 +101,26 @@ h1{font:400 clamp(44px,8vw,78px)/1.05 var(--disp);margin:2px 0 10px;color:#fff;t
 #hero .cat-widget { background: #fbeff6; }
 #hero .cat-heading,
 #hero .cat-caption { color: #7a1a4a; }
+.psp{
+  position:relative; width:min(560px,92%); aspect-ratio:1000/430;
+  margin:10px auto; overflow:hidden; container-type:inline-size;
+}
+/* crops away the empty space around the console in the original image */
+.psp img{
+  position:absolute; display:block; height:auto;
+  width:108%; left:-4%; top:-53.5%;
+}
+.psp-screen{
+  position:absolute; left:22.2%; top:7.9%; width:54.8%; height:70.7%;
+  box-sizing:border-box; padding:2.2cqw 3cqw; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:center; gap:.6cqw;
+  background:linear-gradient(160deg,#cfe3ff,#e8d6f5 60%,#f9d9ec);
+  color:#2a1f4d; font-family:"VT323",monospace;
+}
+.psp-screen p{margin:0}
+.psp-top{font-size:3cqw; letter-spacing:.15em; color:#7a1a4a}
+.psp-game{font-family:"Coiny",cursive; font-size:5.6cqw; line-height:1.1}
+.psp-sub{font-size:3.4cqw}
+.psp-cur{animation:pspblink 1s steps(1) infinite}
+@keyframes pspblink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.psp-cur{animation:none}}
