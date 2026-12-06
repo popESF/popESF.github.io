@@ -1,6 +1,8 @@
-
 window.PLAYLIST = [
-  // "dQw4w9WgXcQ",
-  // "VIDEO_ID_2",
+  "zhHB4dZTChw",
+  "GkG60kISnfc",
+  "F7sGJVUrkjQ",
+  "x8RIixqumUc",
+  "Km71Rr9K-Bw"
 ];
 window.PLAYLIST_ID = "";
