@@ -7,12 +7,16 @@
   var st = document.createElement("style");
   st.textContent =
     ".gb-cta.gb-mini{position:absolute;z-index:5;margin:0!important;width:auto!important;max-width:none!important;" +
-    "padding:5px 9px!important;transform:none!important;font-size:15px!important;line-height:1!important;" +
-    "display:inline-flex!important;flex-direction:column;align-items:center;gap:2px;text-align:center}" +
+    "padding:8px 14px!important;transform:none!important;font-size:19px!important;line-height:1!important;" +
+    "display:inline-flex!important;flex-direction:column;align-items:center;gap:2px;text-align:center;" +
+    "box-shadow:0 0 0 2px #fff,0 0 14px 3px rgba(255,90,170,.75),3px 4px 0 rgba(60,20,70,.35);" +
+    "animation:gbMiniPulse 2.2s ease-in-out infinite}" +
+    ".gb-cta.gb-mini:hover{filter:brightness(1.08);animation-play-state:paused}" +
     ".gb-cta.gb-mini.fx{position:fixed}" +
-    ".gb-cta.gb-mini .gb-main{font-size:15px!important;letter-spacing:0!important}" +
-    ".gb-cta.gb-mini .gb-sub{display:none!important}" +
-    ".gb-cta.gb-mini .gb-burst{transform:scale(.55)!important;transform-origin:top right;top:-8px!important;right:-10px!important;left:auto!important}";
+    ".gb-cta.gb-mini .gb-main{font-size:19px!important;letter-spacing:.02em!important;white-space:nowrap}" +
+    ".gb-cta.gb-mini .gb-sub,.gb-cta.gb-mini .gb-burst{display:none!important}" +
+    "@keyframes gbMiniPulse{50%{box-shadow:0 0 0 2px #fff,0 0 22px 6px rgba(255,90,170,.95),3px 4px 0 rgba(60,20,70,.35)}}" +
+    "@media(prefers-reduced-motion:reduce){.gb-cta.gb-mini{animation:none}}";
   document.head.appendChild(st);
 
   var fixed = getComputedStyle(psp).position === "fixed";
