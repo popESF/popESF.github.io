@@ -1,6 +1,8 @@
 /* Shrinks the "Sign my Guestbook" button and docks it on the left, directly under the PSP.
    It measures the PSP, so it follows it whether the PSP is fixed, absolute or in the page flow. */
 (function(){
+  var pg = document.getElementById("page");
+  if(!pg || pg.getAttribute("data-page") !== "index") return;   // homepage only
   var btn = document.querySelector(".gb-cta"), psp = document.querySelector(".psp");
   if(!btn || !psp) return;
 
