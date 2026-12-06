@@ -95,18 +95,18 @@ h1{font:400 clamp(44px,8vw,78px)/1.05 var(--disp);margin:2px 0 10px;color:#fff;t
 .cta:focus-visible{outline-offset:4px}
 
 /* phone music player */
-.phone-player{position:fixed;right:12px;top:10px;width:250px;z-index:6}
+.phone-player{position:fixed;right:12px;top:10px;width:min(250px,calc((100vh - 170px)*.448));min-width:170px;z-index:6}
 .phone-player .body{background:#a8486a;padding:8px 8px 10px}
-.phone{position:relative;width:100%;aspect-ratio:272/471;background:none}
-.phone .hole{position:absolute;left:12.5%;top:11.46%;width:72.06%;height:38.85%;background:#000;overflow:hidden}
+.phone{position:relative;width:100%;aspect-ratio:600/1338;background:none}
+.phone .hole{position:absolute;left:9.11%;top:9.98%;width:82.01%;height:41.73%;background:#000;overflow:hidden}
 .phone .hole>div{width:200%;height:200%;transform:scale(.5);transform-origin:0 0}
 .phone .hole iframe{display:block;width:100%;height:100%;border:0}
 .phone>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .phone button{position:absolute;background:transparent;border:0;border-radius:40%;cursor:pointer;padding:0}
 .phone button:hover:not(:disabled),.phone button:focus-visible{background:rgba(255,255,255,.45);box-shadow:0 0 0 2px #fff}
-#pl-prev{left:9.93%;top:57.32%;width:12.5%;height:9.77%}
-#pl-play{left:35.29%;top:57.75%;width:27.94%;height:9.77%}
-#pl-next{left:77.21%;top:57.32%;width:12.5%;height:9.77%}
+#pl-prev{left:6.57%;top:58.17%;width:12.11%;height:8.01%}
+#pl-play{left:35.41%;top:56.62%;width:29.99%;height:11.63%}
+#pl-next{left:82.12%;top:58.17%;width:12.11%;height:8.01%}
 .now{background:#000;color:#ffe85c;font:19px/1.15 var(--pix);padding:3px 8px;margin-top:8px;min-height:2.4em;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);overflow:hidden}
 @media(max-width:1330px){.phone-player{position:static;width:min(260px,100%);margin:0 auto 20px}}
 @media(max-width:760px){
@@ -120,16 +120,16 @@ h1{font:400 clamp(44px,8vw,78px)/1.05 var(--disp);margin:2px 0 10px;color:#fff;t
 </style>
 </head>
 <body>
-<div id="boot" aria-hidden="true"><img src="assets/stickers/ic-64.png" alt=""><div class="big">Poppy 98</div><div class="bar"><i></i></div><small>starting up... click to skip</small></div>
+<div id="boot" aria-hidden="true"><img src="assets/stickers/bt-23.png" alt=""><div class="big">Poppy 98</div><div class="bar"><i></i></div><small>starting up... click to skip</small></div>
 
 <div class="dock">
 <nav class="icons" aria-label="Desktop shortcuts">
-  <a class="icon" href="#about"><img src="assets/stickers/ic-16.png" alt="">About Me</a>
-  <a class="icon" href="#work"><img src="assets/stickers/ic-15.png" alt="">My Work</a>
+  <a class="icon" href="#about"><img src="assets/stickers/bt-11.png" alt="">About Me</a>
+  <a class="icon" href="#work"><img src="assets/stickers/bt-43.png" alt="">My Work</a>
   <a class="icon" href="project-pages/page1.html"><img src="assets/stickers/bt-21.png" alt="">Awards</a>
-  <a class="icon" href="https://www.linkedin.com/in/poppy-fynes-700a9b183/"><img src="assets/stickers/ic-29.png" alt="">LinkedIn</a>
-  <a class="icon" href="https://github.com/popESF"><img src="assets/stickers/ic-25.png" alt="">GitHub</a>
-  <a class="icon" href="mailto:poppy.fynes@york.ac.uk"><img src="assets/stickers/ic-37.png" alt="">Contact Me</a>
+  <a class="icon" href="https://www.linkedin.com/in/poppy-fynes-700a9b183/"><img src="assets/stickers/bt-14.png" alt="">LinkedIn</a>
+  <a class="icon" href="https://github.com/popESF"><img src="assets/stickers/bt-72.png" alt="">GitHub</a>
+  <a class="icon" href="mailto:poppy.fynes@york.ac.uk"><img src="assets/stickers/bt-22.png" alt="">Contact Me</a>
 </nav>
 <a class="cta" href="creative.html" aria-label="Visit my creative portfolio"><svg class="ring" viewBox="0 0 150 150" aria-hidden="true"><path d="M75 8 A67 67 0 1 1 22 34" fill="none" stroke="#e0102b" stroke-width="9" stroke-linecap="round"/><path d="M6 24 L30 50 L38 20 Z" fill="#e0102b" stroke="#e0102b" stroke-width="4" stroke-linejoin="round" transform="rotate(-8 22 34)"/></svg><span class="face"><img src="assets/stickers/cat-beret.png" alt=""></span><span class="lab">Creative Portfolio</span><span class="click">CLICK ME!</span></a>
 </div>
@@ -168,7 +168,7 @@ h1{font:400 clamp(44px,8vw,78px)/1.05 var(--disp);margin:2px 0 10px;color:#fff;t
   </section>
 
   <section class="win v-plum" id="about" aria-label="About me">
-    <div class="title"><img src="assets/stickers/ic-16.png" alt=""><span>About Me.txt - Notepad</span><div class="tb" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">▫</button><button tabindex="-1">x</button></div></div>
+    <div class="title"><img src="assets/stickers/bt-11.png" alt=""><span>About Me.txt - Notepad</span><div class="tb" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">▫</button><button tabindex="-1">x</button></div></div>
     <div class="menubar" aria-hidden="true"><span><u>F</u>ile</span> <span><u>E</u>dit</span> <span><u>S</u>earch</span> <span><u>H</u>elp</span></div>
     <div class="body about">
       <div class="sunk">
@@ -183,20 +183,20 @@ h1{font:400 clamp(44px,8vw,78px)/1.05 var(--disp);margin:2px 0 10px;color:#fff;t
   </section>
 
   <section class="win v-maroon" id="work" aria-label="My work">
-    <div class="title"><img src="assets/stickers/ic-15.png" alt=""><span>C:\My Work\My Projects</span><div class="tb" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">▫</button><button tabindex="-1">x</button></div></div>
+    <div class="title"><img src="assets/stickers/bt-43.png" alt=""><span>C:\My Work\My Projects</span><div class="tb" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">▫</button><button tabindex="-1">x</button></div></div>
     <div class="menubar" aria-hidden="true"><span><u>F</u>ile</span> <span><u>E</u>dit</span> <span><u>V</u>iew</span> <span><u>G</u>o</span></div>
     <div class="body sunk" style="margin:6px">
       <div class="cards">
         <a class="card" href="project-pages/page1.html"><img src="assets/stickers/bt-21.png" alt=""><h3>Awards</h3><p>My current and previous achievements, awards, and commendations.</p></a>
-        <a class="card" href="project-pages/page2.html"><img src="assets/stickers/ic-17.png" alt=""><h3>Work Experience</h3><p>Learn more about my previous work experiences.</p></a>
-        <a class="card" href="project-pages/page3.html"><img src="assets/stickers/ic-63.png" alt=""><h3>Projects</h3><p>Previous projects I have worked on.</p></a>
+        <a class="card" href="project-pages/page2.html"><img src="assets/stickers/bt-74.png" alt=""><h3>Work Experience</h3><p>Learn more about my previous work experiences.</p></a>
+        <a class="card" href="project-pages/page3.html"><img src="assets/stickers/bt-63.png" alt=""><h3>Projects</h3><p>Previous projects I have worked on.</p></a>
       </div>
     </div>
     <div class="statusbar"><span>3 object(s)</span><span>My Computer</span></div>
   </section>
 
   <section class="win v-mauve" id="contact" aria-label="Contact">
-    <div class="title"><img src="assets/stickers/ic-37.png" alt=""><span>Message</span><div class="tb" aria-hidden="true"><button tabindex="-1">x</button></div></div>
+    <div class="title"><img src="assets/stickers/bt-22.png" alt=""><span>Message</span><div class="tb" aria-hidden="true"><button tabindex="-1">x</button></div></div>
     <div class="body">
       <div class="sunk">
         <h2>Contact Me</h2>
@@ -211,7 +211,7 @@ h1{font:400 clamp(44px,8vw,78px)/1.05 var(--disp);margin:2px 0 10px;color:#fff;t
 </main>
 
 <aside class="win v-maroon phone-player" aria-label="Music player">
-  <div class="title"><img src="assets/stickers/ic-13.png" alt=""><span>Poppy FM - Media Player</span><div class="tb" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">x</button></div></div>
+  <div class="title"><img src="assets/stickers/bt-13.png" alt=""><span>Poppy FM - Media Player</span><div class="tb" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">x</button></div></div>
   <div class="body">
     <div class="phone">
       <div class="hole"><div><div id="pl-yt"></div></div></div>
@@ -230,14 +230,14 @@ h1{font:400 clamp(44px,8vw,78px)/1.05 var(--disp);margin:2px 0 10px;color:#fff;t
 </div>
 
 <div class="menu" id="menu" role="menu">
-  <a href="#about" role="menuitem"><img src="assets/stickers/ic-16.png" alt="">About Me</a>
-  <a href="#work" role="menuitem"><img src="assets/stickers/ic-15.png" alt="">My Work</a>
-  <a href="https://www.linkedin.com/in/poppy-fynes-700a9b183/" role="menuitem"><img src="assets/stickers/ic-29.png" alt="">LinkedIn</a>
-  <a href="https://github.com/popESF" role="menuitem"><img src="assets/stickers/ic-25.png" alt="">GitHub</a>
-  <a href="mailto:poppy.fynes@york.ac.uk" role="menuitem"><img src="assets/stickers/ic-37.png" alt="">Contact Me</a>
+  <a href="#about" role="menuitem"><img src="assets/stickers/bt-11.png" alt="">About Me</a>
+  <a href="#work" role="menuitem"><img src="assets/stickers/bt-43.png" alt="">My Work</a>
+  <a href="https://www.linkedin.com/in/poppy-fynes-700a9b183/" role="menuitem"><img src="assets/stickers/bt-14.png" alt="">LinkedIn</a>
+  <a href="https://github.com/popESF" role="menuitem"><img src="assets/stickers/bt-72.png" alt="">GitHub</a>
+  <a href="mailto:poppy.fynes@york.ac.uk" role="menuitem"><img src="assets/stickers/bt-22.png" alt="">Contact Me</a>
 </div>
 <footer class="taskbar">
-  <button class="start" id="start" type="button" aria-expanded="false" aria-controls="menu"><img src="assets/stickers/ic-64.png" alt="">Start</button>
+  <button class="start" id="start" type="button" aria-expanded="false" aria-controls="menu"><img src="assets/stickers/bt-23.png" alt="">Start</button>
   <div class="tasks"><a href="#hero">Poppy Fynes</a><a href="#about">About Me.txt</a><a href="#work">My Projects</a><a href="#contact">Message</a></div>
   <div class="clock" id="clock">8:52 PM</div>
 </footer>
