@@ -10,12 +10,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Coiny&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/y2k.css">
-<script defer src="../js/y2k.js"></script>
 </head>
 <body>
+<div id="page" data-page="sub">
 <main class="desktop">
   <section class="win page-hero v-maroon" aria-label="Projects">
-    <div class="title"><img src="../assets/stickers/ic-63.png" alt=""><span>C:\My Work\Projects</span><div class="tb" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">▫</button><button tabindex="-1">x</button></div></div>
+    <div class="title"><img src="../assets/stickers/bt-63.png" alt=""><span>C:\My Work\Projects</span><div class="tb" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">▫</button><button tabindex="-1">x</button></div></div>
     <div class="menubar" aria-hidden="true"><span><u>F</u>ile</span> <span><u>E</u>dit</span> <span><u>V</u>iew</span> <span><u>G</u>o</span></div>
     <div class="body">
       <div class="screen">
@@ -27,7 +27,7 @@
     </div>
   </section>
   <section class="win v-maroon">
-    <div class="title"><img src="../assets/stickers/ic-63.png" alt=""><span>My Projects</span><div class="tb" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">▫</button><button tabindex="-1">x</button></div></div>
+    <div class="title"><img src="../assets/stickers/bt-63.png" alt=""><span>My Projects</span><div class="tb" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">▫</button><button tabindex="-1">x</button></div></div>
     <div class="body sunk pane">
       <p class="group-h">Research</p>
       <div class="entry"><h3><img src="../assets/stickers/bt-62.png" alt="">Undergraduate Thesis</h3><p>Investigated the development of neural network architectures for multi-modal sign language translation services.</p></div>
@@ -44,7 +44,7 @@
     <div class="statusbar"><span>7 object(s)</span><span>My Computer</span></div>
   </section>
   <section class="win v-plum">
-    <div class="title"><img src="../assets/stickers/ic-27.png" alt=""><span>Gallery</span><div class="tb" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">▫</button><button tabindex="-1">x</button></div></div>
+    <div class="title"><img src="../assets/stickers/bt-12.png" alt=""><span>Gallery</span><div class="tb" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">▫</button><button tabindex="-1">x</button></div></div>
     <div class="sunk" style="margin:6px"><div class="gal">
       <figure><img src="../assets/images/desktop.png" alt="Project screenshot on desktop" loading="lazy"></figure>
       <figure><video controls preload="metadata"><source src="../assets/images/riptide.mp4" type="video/mp4"></video><figcaption>Intermission Riptide demonstration</figcaption></figure>
@@ -56,18 +56,10 @@
   </section>
   <div class="logo" aria-hidden="true">Poppy Fynes<small>Doctoral Edition 98</small></div>
 </main>
-
-<div class="menu" id="menu" role="menu">
-  <a href="../index.html" role="menuitem"><img src="../assets/stickers/ic-16.png" alt="">Portfolio</a>
-  <a href="page1.html" role="menuitem"><img src="../assets/stickers/bt-21.png" alt="">Awards</a>
-  <a href="page2.html" role="menuitem"><img src="../assets/stickers/ic-17.png" alt="">Work Experience</a>
-  <a href="page3.html" role="menuitem"><img src="../assets/stickers/ic-63.png" alt="">Projects</a>
-  <a href="mailto:poppy.fynes@york.ac.uk" role="menuitem"><img src="../assets/stickers/ic-37.png" alt="">Contact Me</a>
 </div>
-<footer class="taskbar">
-  <button class="start" id="start" type="button" aria-expanded="false" aria-controls="menu"><img src="../assets/stickers/ic-64.png" alt="">Start</button>
-  <div class="tasks"><a href="../index.html">Poppy Fynes</a><a href="#">Projects</a></div>
-  <div class="clock" id="clock"></div>
-</footer>
+
+<script src="../js/playlist.js"></script>
+<script src="../js/y2k.js"></script>
+<script src="../js/player.js"></script>
 </body>
 </html>
