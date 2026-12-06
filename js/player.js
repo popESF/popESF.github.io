@@ -1,4 +1,10 @@
-(function(){
+(function boot(n){
+  n=n||0;
+  // wait until y2k.js has built the phone (it can appear late on the index, after the boot screen)
+  if(!document.getElementById("pl-yt")||!document.getElementById("pl-play")||!document.getElementById("pl-now")){
+    if(n<100)setTimeout(function(){boot(n+1);},200);
+    return;
+  }
   var list=window.PLAYLIST||[],pid=window.PLAYLIST_ID||"",KEY="poppyfm";
   var $=function(i){return document.getElementById(i);};
   var now=$("pl-now"),player,ready=false,playing=false;
@@ -9,13 +15,11 @@
 
   function load(){try{return JSON.parse(sessionStorage.getItem(KEY)||"null");}catch(e){return null;}}
   function save(){
-    // never save while restoring or leaving, so a half-loaded player can't overwrite good state
     if(!ready||restoring||leaving||!player.getPlaylistIndex)return;
     try{sessionStorage.setItem(KEY,JSON.stringify({i:player.getPlaylistIndex(),t:player.getCurrentTime(),p:wantPlay,at:Date.now()}));}catch(e){}
   }
   function restore(s){
     if(!s||s.i<0)return;
-    // add the time that passed since the last save (capped) so there's no jump back
     var t=(s.t||0)+(s.p?Math.min((Date.now()-(s.at||Date.now()))/1000,30):0);
     var o=pid?{listType:"playlist",list:pid,index:s.i,startSeconds:t}:{playlist:list,index:s.i,startSeconds:t};
     wantPlay=!!s.p;restoring=true;
@@ -26,9 +30,7 @@
 
   setInterval(save,1000);
   addEventListener("pagehide",function(){save();leaving=true;});
-  // back/forward cache: page comes back frozen, so re-sync from the latest saved state
   addEventListener("pageshow",function(e){if(e.persisted&&ready){leaving=false;restore(load());}});
-  // if autoplay was blocked, the first click anywhere resumes the music
   addEventListener("pointerdown",function(){if(ready&&wantPlay&&!playing)player.playVideo();},true);
 
   window.onYouTubeIframeAPIReady=function(){
@@ -39,9 +41,8 @@
         ready=true;show("Press play on the phone");
         restore(load());
       },
-      onAutoplayBlocked:function(){show("Click anywhere to resume the music");},
       onStateChange:function(e){
-        if(leaving)return;                       // ignore the pause the iframe reports while unloading
+        if(leaving)return;
         playing=e.data===1;
         b.play.setAttribute("aria-label",playing?"Pause":"Play");
         if(playing){wantPlay=true;restoring=false;}
@@ -51,11 +52,14 @@
       onError:function(){show("Can't play this one, skipping...");player.nextVideo();}
     }});
   };
-  var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s);
+  // if the YouTube API script already loaded, call the ready handler directly
+  if(window.YT&&window.YT.Player){window.onYouTubeIframeAPIReady();}
+  else{var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s);}
+
   b.play.addEventListener("click",function(){
     if(!ready)return;
     if(playing){wantPlay=false;player.pauseVideo();}else{wantPlay=true;player.playVideo();}
   });
   b.next.addEventListener("click",function(){if(ready)player.nextVideo();});
   b.prev.addEventListener("click",function(){if(ready)player.previousVideo();});
-})();
+})(0);
