@@ -38,18 +38,23 @@
       a.appendChild(h); a.appendChild(p);
       return a;
     }
+    var title = document.querySelector(".gb-title");
     function render(rows){
+      var top = list.scrollTop;
       list.textContent = "";
+      if(title) title.textContent = rows.length ? "~ SIGN THE WALL (" + rows.length + ") ~" : "~ SIGN THE WALL ~";
       if(!rows.length){ note("No signatures yet. Be the first!"); return; }
       rows.forEach(function(r){ list.appendChild(entry(r)); });
+      list.scrollTop = top;
     }
 
+    var loaded = false;
     function load(){
       if(!configured){ note("Guestbook is not connected yet. See guestbook-setup.sql for the 3-minute setup."); return; }
       fetch(api + "?select=name,message,created_at&order=created_at.desc&limit=300", { headers: auth })
         .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-        .then(render)
-        .catch(function(){ note("Couldn't load signatures right now. Try again in a bit!"); });
+        .then(function(rows){ loaded = true; render(rows); })
+        .catch(function(){ if(!loaded) note("Couldn't load signatures right now. Try again in a bit!"); });
     }
 
     msgEl.addEventListener("input", function(){ count.textContent = msgEl.value.length + "/300"; });
@@ -86,5 +91,7 @@
     });
 
     load();
+    // keep the wall live: pick up other visitors' messages every 30s while the tab is open
+    setInterval(function(){ if(!document.hidden && !send.disabled) load(); }, 30000);
   };
 })();
