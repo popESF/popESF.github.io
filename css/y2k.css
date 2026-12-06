@@ -105,3 +105,7 @@ img,video{max-width:100%}
   .logo{font-size:32px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html, body{
+  background:#fff url("../assets/images/stars-bg.png") repeat !important;
+  background-size:420px auto;   /* smaller number = smaller stars */
+}
