@@ -102,37 +102,21 @@ h1{font:400 clamp(44px,8vw,78px)/1.05 var(--disp);margin:2px 0 10px;color:#fff;t
 #hero .cat-heading,
 #hero .cat-caption { color: #7a1a4a; }
 .psp{
-  position:relative; width:min(560px,92%); aspect-ratio:1000/430;
-  margin:10px auto; overflow:hidden; container-type:inline-size;
+  position:fixed; z-index:4; left:166px; top:20px;
+  width:clamp(150px, calc(50vw - 470px), 340px);
+  aspect-ratio:975/411; container-type:inline-size;
 }
-/* crops away the empty space around the console in the original image */
-.psp img{
-  position:absolute; display:block; height:auto;
-  width:108%; left:-4%; top:-53.5%;
-}
-.psp-screen{
-  position:absolute; left:22.2%; top:7.9%; width:54.8%; height:70.7%;
-  box-sizing:border-box; padding:2.2cqw 3cqw; overflow:hidden;
-  display:flex; flex-direction:column; justify-content:center; gap:.6cqw;
-  background:linear-gradient(160deg,#cfe3ff,#e8d6f5 60%,#f9d9ec);
-  color:#2a1f4d; font-family:"VT323",monospace;
-}
-.psp{
-  position:relative; width:min(560px,92%); aspect-ratio:975/411;
-  margin:10px auto; container-type:inline-size;
-}
-.psp img{position:absolute; inset:0; width:100%; height:100%; display:block}
+.psp>.psp-body{position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none}
 .psp-screen{
   position:absolute; left:22.05%; top:7.3%; width:55.7%; height:72.3%;
-  box-sizing:border-box; padding:2.2cqw 3cqw; overflow:hidden;
-  display:flex; flex-direction:column; justify-content:center; gap:.6cqw;
+  box-sizing:border-box; overflow:hidden; display:flex; flex-direction:column;
   background:linear-gradient(160deg,#cfe3ff,#e8d6f5 60%,#f9d9ec);
   color:#2a1f4d; font-family:"VT323",monospace;
 }
-.psp-screen p{margin:0}
-.psp-top{font-size:3cqw; letter-spacing:.15em; color:#7a1a4a}
-.psp-game{font-family:"Coiny",cursive; font-size:5.6cqw; line-height:1.1}
-.psp-sub{font-size:3.4cqw}
-.psp-cur{animation:pspblink 1s steps(1) infinite}
-@keyframes pspblink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.psp-cur{animation:none}}
+.psp-art{flex:1 1 0; min-height:0; width:100%; object-fit:cover; display:block}
+.psp-info{padding:.8cqw 1.5cqw; text-align:center; line-height:1}
+.psp-game{font-family:"Coiny",cursive; font-size:4.4cqw; margin:0; color:#7a1a4a}
+.psp-sub{font-size:4.4cqw; margin:0}
+@media (max-width:1330px){
+  .psp{position:static; width:min(260px,70%); margin:10px auto}
+}
