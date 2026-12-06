@@ -1,20 +1,25 @@
-/* ---------- the TV ---------- */
-.tv-section{display:flex;justify-content:center;padding:8px 0}
-.tv{position:relative;width:min(800px,100%);aspect-ratio:733/477;container-type:inline-size;filter:drop-shadow(4px 6px 0 rgba(60,20,70,.25))}
-/* glass fills the whole (rounded) screen hole so no corner shows the page behind */
-.tv-glass{position:absolute;left:6.28%;top:8.39%;width:66.44%;height:84.28%;
-  background:linear-gradient(160deg,#f6e9f3,#efdcf0 55%,#f9e0ec)}
-.tv-glass::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(120,60,120,.07) 0 1px,transparent 1px 3px)}
-.tv-frame{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:3}
-.tv-screen{position:absolute;left:9.8%;top:12.6%;width:60.2%;height:75.2%;z-index:2;
-  display:flex;flex-direction:column;gap:1.2cqw;color:#3a1530;font-family:"VT323",monospace;font-size:clamp(14px,2.3cqw,20px);line-height:1.1}
+/* Guestbook = one full-page iPod graphic. The wall and the form live inside its pink screen. */
+html,body{margin:0;background:#ebefef !important;background-image:none !important}
+#page{min-height:100vh;display:flex;flex-direction:column;align-items:center;background:#ebefef}
 
-.gb-title{font:400 clamp(16px,3cqw,24px)/1 "Coiny",cursive;color:#7a1a4a;margin:0;text-align:center;letter-spacing:.04em}
+.gb-home{position:sticky;top:0;z-index:10;align-self:stretch;text-align:center;padding:10px 12px;
+  font:400 22px/1 "VT323",monospace;letter-spacing:.12em;color:#7a1a4a;text-decoration:none;
+  background:rgba(235,239,239,.92);backdrop-filter:blur(4px)}
+.gb-home:hover,.gb-home:focus-visible{color:#e0102b;outline:none;text-decoration:underline}
 
-/* entries */
-.gb-list{flex:1 1 0;min-height:0;overflow-y:auto;padding:.8cqw 1.2cqw;background:rgba(255,255,255,.7);
-  border:2px solid;border-color:#b890ac #fff #fff #b890ac;scrollbar-color:#d070a8 #f3d9ea}
+.ipod-wrap{width:100%;display:flex;justify-content:center;padding:0 0 16px}
+.ipod{position:relative;width:min(640px,96vw);aspect-ratio:1108/1958;container-type:inline-size}
+.ipod-img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+
+/* the pink screen hole */
+.ipod-screen{position:absolute;left:10.6%;top:2.7%;width:79%;height:44.5%;box-sizing:border-box;
+  display:flex;flex-direction:column;gap:1.4cqw;padding:1.6cqw 2cqw;overflow:hidden;
+  color:#3a1530;font-family:"VT323",monospace;font-size:clamp(13px,2.9cqw,19px);line-height:1.05}
+
+.gb-title{font:400 clamp(14px,3.6cqw,24px)/1 "Coiny",cursive;color:#7a1a4a;margin:0;text-align:center;letter-spacing:.04em}
+
+.gb-list{flex:1 1 0;min-height:0;overflow-y:auto;padding:.8cqw 1.6cqw;background:rgba(255,255,255,.65);
+  border:2px solid;border-color:#c997b9 #fff #fff #c997b9;border-radius:6px;scrollbar-color:#d070a8 #f3d9ea;scrollbar-width:thin}
 .gb-list:focus-visible{outline:2px dotted #7a1a4a;outline-offset:2px}
 .gb-entry{padding:.7cqw 0;border-bottom:1px dashed #d9a6c6}
 .gb-entry:last-child{border-bottom:0}
@@ -24,29 +29,21 @@
 .gb-entry p{margin:.2em 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
 .gb-note{margin:0;text-align:center;padding:1em 0;color:#7a1a4a}
 
-/* form */
-.gb-form{display:flex;flex-direction:column;gap:.9cqw}
+.gb-form{display:flex;flex-direction:column;gap:1cqw}
 .gb-row{display:flex;align-items:center;gap:1.2cqw}
 .gb-row label{color:#7a1a4a}
 .gb-form input[type=text],.gb-form textarea{font:inherit;font-size:1.05em;color:#3a1530;background:#fff;
-  border:2px solid;border-color:#b890ac #fff #fff #b890ac;padding:.25em .5em;min-width:0}
+  border:2px solid;border-color:#c997b9 #fff #fff #c997b9;border-radius:4px;padding:.2em .5em;min-width:0}
 .gb-row input{flex:1}
-.gb-form textarea{resize:none;width:100%;box-sizing:border-box;height:3.6em}
+.gb-form textarea{resize:none;width:100%;box-sizing:border-box;height:2.4em}
 .gb-form :focus-visible{outline:2px dotted #7a1a4a;outline-offset:1px}
 .gb-end{justify-content:space-between}
-#gb-count{color:#7a1a4a;opacity:.7}
-.gb-status{margin:0;min-height:1.1em;color:#7a1a4a}
+#gb-count{color:#7a1a4a;opacity:.7;white-space:nowrap}
+.gb-status{margin:0;flex:1;text-align:center;color:#7a1a4a;font-size:.95em;min-height:1em}
 .gb-status.err{color:#b0102b}
-/* hidden spam trap: invisible to people, tempting to bots */
+.gb-send{font:inherit;color:#fff;background:#d0589a;border:2px solid;border-color:#f6a7d0 #8a2a64 #8a2a64 #f6a7d0;
+  border-radius:999px;padding:.1em 1em;cursor:pointer}
+.gb-send:hover{background:#e0489a}.gb-send:disabled{opacity:.6;cursor:wait}
+
 .gb-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-
-/* small screens: drop the TV frame and show a normal window instead */
-@media(max-width:640px){
-  .tv{aspect-ratio:auto;filter:none}
-  .tv-glass,.tv-frame{display:none}
-  .tv-screen{position:static;width:auto;height:auto;padding:12px;font-size:18px;
-    background:linear-gradient(160deg,#f6e9f3,#efdcf0 55%,#f9e0ec);border:3px solid #d070a8;border-radius:14px}
-  .gb-list{flex:none;max-height:320px}
-}
-@media(prefers-reduced-motion:reduce){.gb-list{scroll-behavior:auto}}
