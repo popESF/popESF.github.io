@@ -7,8 +7,10 @@
   var TABLE = "guestbook";
   var COOLDOWN_MS = 60000;                       // one signature per minute per browser
 
+  var started = false;
   window.PageInit = window.PageInit || {};
   window.PageInit.guestbook = function(){
+    if(started) return; started = true;
     var $ = function(id){ return document.getElementById(id); };
     var list = $("gb-list"), form = $("gb-form");
     if(!list || !form) return;
@@ -94,4 +96,7 @@
     // keep the wall live: pick up other visitors' messages every 30s while the tab is open
     setInterval(function(){ if(!document.hidden && !send.disabled) load(); }, 30000);
   };
+  // start on our own: the page's data-page is "sub", so the site loader may never call PageInit.guestbook
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", window.PageInit.guestbook);
+  else window.PageInit.guestbook();
 })();
