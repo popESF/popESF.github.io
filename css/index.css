@@ -101,25 +101,6 @@ h1{font:400 clamp(44px,8vw,78px)/1.05 var(--disp);margin:2px 0 10px;color:#fff;t
 #hero .cat-widget { background: #fbeff6; }
 #hero .cat-heading,
 #hero .cat-caption { color: #7a1a4a; }
-.psp{
-  position:fixed; z-index:4; left:166px; top:20px;
-  width:clamp(150px, calc(50vw - 470px), 340px);
-  aspect-ratio:975/411; container-type:inline-size;
-}
-.psp>.psp-body{position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none}
-.psp-screen{
-  position:absolute; left:22.05%; top:7.3%; width:55.7%; height:72.3%;
-  box-sizing:border-box; overflow:hidden; display:flex; flex-direction:column;
-  background:linear-gradient(160deg,#cfe3ff,#e8d6f5 60%,#f9d9ec);
-  color:#2a1f4d; font-family:"VT323",monospace;
-}
-.psp-art{flex:1 1 0; min-height:0; width:100%; object-fit:cover; display:block}
-.psp-info{padding:.8cqw 1.5cqw; text-align:center; line-height:1}
-.psp-game{font-family:"Coiny",cursive; font-size:4.4cqw; margin:0; color:#7a1a4a}
-.psp-sub{font-size:4.4cqw; margin:0}
-@media (max-width:1330px){
-  .psp{position:static; width:min(260px,70%); margin:10px auto}
-}
 
 /* ---- guestbook call-to-action button ---- */
 .gb-cta{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;
