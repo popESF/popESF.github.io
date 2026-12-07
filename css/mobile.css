@@ -26,9 +26,8 @@ img,video{max-width:100%;height:auto}
   .icon img{width:36px;height:36px;object-fit:contain}
   .cta{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;display:block;width:150px;max-width:60vw;margin:14px auto!important}
 
-  /* the PSP shrinks to fit and sits in the flow instead of overlapping content */
-  .psp{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:min(94vw,420px)!important;max-width:100%!important;margin:10px auto!important}
-  .psp-body{width:100%;height:auto;display:block}
+  /* the PSP graphic is hidden on phones (kept in the page so js/gb-under-psp.js still finds it) */
+  .psp{display:none!important}
 
   /* hero */
   .screen{display:grid!important;grid-template-columns:1fr!important;gap:14px}
